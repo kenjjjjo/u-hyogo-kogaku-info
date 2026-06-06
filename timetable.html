@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>時間割メーカー — u-hyogo-kogaku.info</title>
+<meta name="description" content="兵庫県立大学 姫路工学キャンパスの時間割メーカー。授業を追加して自分だけの時間割を作ろう。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+.tt-toolbar { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+.color-dot { width:18px; height:18px; border-radius:50%; border:2px solid transparent; cursor:pointer; transition:transform .1s; }
+.color-dot.selected { border-color: var(--ink); transform:scale(1.25); }
+.timetable td { height:72px; }
+.course-chip-wrap { height:100%; display:flex; flex-direction:column; gap:3px; }
+</style>
+</head>
+<body>
+
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">姫路工学キャンパス 非公式情報</span>
+    </div>
+  </div>
+</header>
+
+<nav id="site-nav">
+  <div id="wrap">
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="courses.html">授業一覧</a></li>
+      <li><a href="timetable.html" class="active">時間割</a></li>
+      <li><a href="review-new.html">口コミを書く</a></li>
+      <li><a href="clubs.html">サークル</a></li>
+      <li><a href="jobs.html">バイト</a></li>
+      <li><a href="bbs.html">掲示板</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div id="wrap">
+
+    <div class="page-header">
+      <h1>時間割メーカー</h1>
+      <p>セルをクリックして授業を追加しよう。データはブラウザに自動保存されます。</p>
+    </div>
+
+    <div class="tt-toolbar">
+      <button class="btn btn-primary" id="btn-add" onclick="openAddModal()">
+        <span class="material-symbols-outlined" style="font-size:16px;">add</span>
+        授業を追加
+      </button>
+      <button class="btn btn-secondary" onclick="clearAll()">
+        <span class="material-symbols-outlined" style="font-size:16px;">delete_sweep</span>
+        全消去
+      </button>
+      <button class="btn btn-secondary" onclick="exportTT()">
+        <span class="material-symbols-outlined" style="font-size:16px;">download</span>
+        画像で保存
+      </button>
+      <div style="font-size:12px;color:var(--muted);margin-left:auto;">
+        <span id="unit-count">0</span> 単位 / <span id="course-count">0</span> 科目
+      </div>
+    </div>
+
+    <div class="timetable-wrap box" style="padding:0;">
+      <table class="timetable" id="timetable">
+        <thead>
+          <tr>
+            <th class="period-col" style="width:60px;">時限</th>
+            <th>月</th><th>火</th><th>水</th><th>木</th><th>金</th>
+          </tr>
+        </thead>
+        <tbody id="tt-body"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:12px;font-size:12px;color:var(--muted);">
+      ※ セルをクリックして授業を追加。追加済みのチップの「×」で削除できます。
+    </div>
+
+  </div>
+</main>
+
+<!-- 授業追加モーダル -->
+<div class="modal-backdrop" id="add-modal">
+  <div class="modal">
+    <div class="modal-title">授業を追加</div>
+    <div class="form-group">
+      <label>時限・曜日 <span class="required">*</span></label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <select id="add-day">
+          <option value="0">月曜日</option>
+          <option value="1">火曜日</option>
+          <option value="2">水曜日</option>
+          <option value="3">木曜日</option>
+          <option value="4">金曜日</option>
+        </select>
+        <select id="add-period">
+          <option value="0">1限 (8:50-10:20)</option>
+          <option value="1">2限 (10:30-12:00)</option>
+          <option value="2">3限 (13:00-14:30)</option>
+          <option value="3">4限 (14:40-16:10)</option>
+          <option value="4">5限 (16:20-17:50)</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>授業名 <span class="required">*</span></label>
+      <input type="text" id="add-name" placeholder="例: プログラミング演習I" style="width:100%;">
+    </div>
+    <div class="form-group">
+      <label>担当教員</label>
+      <input type="text" id="add-inst" placeholder="例: 中村 恵子" style="width:100%;">
+    </div>
+    <div class="form-group">
+      <label>教室</label>
+      <input type="text" id="add-room" placeholder="例: A301" style="width:100%;">
+    </div>
+    <div class="form-group">
+      <label>単位数</label>
+      <select id="add-units" style="width:100px;">
+        <option value="1">1単位</option>
+        <option value="2" selected>2単位</option>
+        <option value="3">3単位</option>
+        <option value="4">4単位</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>色</label>
+      <div style="display:flex;gap:6px;margin-top:4px;" id="color-picker"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" onclick="addCourse()">追加</button>
+      <button class="btn btn-secondary" onclick="closeAddModal()">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong> — 兵庫県立大学 姫路工学キャンパス 非公式情報サイト<br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const PERIODS = [
+  { label:'1限', time:'8:50-10:20' },
+  { label:'2限', time:'10:30-12:00' },
+  { label:'3限', time:'13:00-14:30' },
+  { label:'4限', time:'14:40-16:10' },
+  { label:'5限', time:'16:20-17:50' },
+];
+const DAYS = ['月','火','水','木','金'];
+const COLORS = [
+  '#1a56db','#0891b2','#059669','#d97706','#dc2626',
+  '#7c3aed','#db2777','#374151','#0284c7','#16a34a'
+];
+let selectedColor = COLORS[0];
+let pendingCell = null;
+
+function buildTable() {
+  const tt = DB.get('timetable', {});
+  const tbody = document.getElementById('tt-body');
+  tbody.innerHTML = PERIODS.map((p,pi) => `
+    <tr>
+      <td style="background:var(--surface-2);text-align:center;width:60px;cursor:default;" class="period-col">
+        <div class="period-label">${p.label}</div>
+        <div class="period-time">${p.time}</div>
+      </td>
+      ${DAYS.map((_,di) => {
+        const key = `${di}-${pi}`;
+        const courses = tt[key] || [];
+        return `
+          <td id="cell-${key}" onclick="cellClick(${di},${pi})" class="${courses.length?'has-course':''}">
+            <div class="course-chip-wrap">
+              ${courses.map((c,ci) => `
+                <div class="course-chip" style="background:${c.color||'#1a56db'};" onclick="event.stopPropagation()">
+                  <span class="chip-remove" onclick="removeCourse('${key}',${ci})">×</span>
+                  <div>${c.name}</div>
+                  ${c.room ? `<div style="font-size:10px;opacity:.8;">${c.room}</div>` : ''}
+                </div>
+              `).join('')}
+              ${courses.length === 0 ? `<div style="font-size:11px;color:#ccc;text-align:center;line-height:70px;">＋</div>` : ''}
+            </div>
+          </td>
+        `;
+      }).join('')}
+    </tr>
+  `).join('');
+  updateStats();
+}
+
+function cellClick(di, pi) {
+  pendingCell = { di, pi };
+  document.getElementById('add-day').value = di;
+  document.getElementById('add-period').value = pi;
+  openAddModal();
+}
+
+function openAddModal() {
+  // カラーピッカー生成
+  const cp = document.getElementById('color-picker');
+  cp.innerHTML = COLORS.map(c => `
+    <div class="color-dot ${c===selectedColor?'selected':''}" style="background:${c};" onclick="selectColor('${c}',this)"></div>
+  `).join('');
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function closeAddModal() {
+  document.getElementById('add-modal').classList.remove('open');
+  pendingCell = null;
+  ['add-name','add-inst','add-room'].forEach(id => document.getElementById(id).value='');
+}
+
+function selectColor(c, el) {
+  selectedColor = c;
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function addCourse() {
+  const name = document.getElementById('add-name').value.trim();
+  if (!name) { alert('授業名を入力してください。'); return; }
+  const di = parseInt(document.getElementById('add-day').value);
+  const pi = parseInt(document.getElementById('add-period').value);
+  const inst = document.getElementById('add-inst').value.trim();
+  const room = document.getElementById('add-room').value.trim();
+  const units = parseInt(document.getElementById('add-units').value);
+  const key = `${di}-${pi}`;
+  const tt = DB.get('timetable', {});
+  if (!tt[key]) tt[key] = [];
+  tt[key].push({ name, inst, room, units, color: selectedColor });
+  DB.set('timetable', tt);
+  closeAddModal();
+  buildTable();
+}
+
+function removeCourse(key, idx) {
+  if (!confirm('この授業を削除しますか？')) return;
+  const tt = DB.get('timetable', {});
+  if (tt[key]) { tt[key].splice(idx, 1); if (tt[key].length===0) delete tt[key]; }
+  DB.set('timetable', tt);
+  buildTable();
+}
+
+function clearAll() {
+  if (!confirm('時間割を全て消去しますか？')) return;
+  DB.set('timetable', {});
+  buildTable();
+}
+
+function exportTT() {
+  alert('印刷ダイアログを使ってPDF/画像として保存できます。\nCtrl+P (Windows) / ⌘+P (Mac)');
+  window.print();
+}
+
+function updateStats() {
+  const tt = DB.get('timetable', {});
+  let units = 0, count = 0;
+  Object.values(tt).forEach(courses => {
+    courses.forEach(c => { units += c.units || 2; count++; });
+  });
+  document.getElementById('unit-count').textContent = units;
+  document.getElementById('course-count').textContent = count;
+}
+
+document.getElementById('add-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeAddModal();
+});
+
+document.addEventListener('DOMContentLoaded', buildTable);
+</script>
+</body>
+</html>

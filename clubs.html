@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サークル情報 — u-hyogo-kogaku.info</title>
+<meta name="description" content="兵庫県立大学 姫路工学キャンパスのサークル情報。口コミ付きでサークルを探そう。">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">姫路工学キャンパス 非公式情報</span>
+    </div>
+  </div>
+</header>
+
+<nav id="site-nav">
+  <div id="wrap">
+    <ul>
+      <li><a href="index.html">トップ</a></li>
+      <li><a href="courses.html">授業一覧</a></li>
+      <li><a href="timetable.html">時間割</a></li>
+      <li><a href="review-new.html">口コミを書く</a></li>
+      <li><a href="clubs.html" class="active">サークル</a></li>
+      <li><a href="jobs.html">バイト</a></li>
+      <li><a href="bbs.html">掲示板</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div id="wrap">
+
+    <div class="page-header">
+      <h1>サークル情報</h1>
+      <p>姫路工学キャンパスの学生によるサークル口コミ集。気になるサークルを見つけよう。</p>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center;">
+      <button class="tab-btn active" onclick="filterClubs('', this)">すべて</button>
+      <button class="tab-btn" onclick="filterClubs('体育会系', this)">⚽ 体育会系</button>
+      <button class="tab-btn" onclick="filterClubs('文化系', this)">🎭 文化系</button>
+      <button class="tab-btn" onclick="filterClubs('技術・理系', this)">💻 技術・理系</button>
+      <button class="tab-btn" onclick="filterClubs('音楽', this)">🎸 音楽</button>
+      <button class="tab-btn" onclick="filterClubs('ボランティア', this)">🌱 ボランティア</button>
+      <a href="review-new.html?tab=club" class="btn btn-primary" style="margin-left:auto;font-size:12px;">
+        <span class="material-symbols-outlined" style="font-size:15px;">add</span>サークルを追加
+      </a>
+    </div>
+
+    <div id="clubs-list"></div>
+
+  </div>
+</main>
+
+<footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong> — 兵庫県立大学 姫路工学キャンパス 非公式情報サイト<br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const CLUBS_DATA = [
+  {
+    id:'cl1', name:'工大プログラミング研究会', category:'技術・理系', score:5, members:'約30名',
+    activity:'週1回（水曜夕方）', beginnerOK:true,
+    desc:'競技プログラミング（AtCoder）やハッカソン参加を中心に活動。初心者でも丁寧に教えてくれる環境。毎年のKOSEN系コンテストにも参加。学科を超えた繋がりができる！',
+    tags:['競プロ','ハッカソン','初心者OK']
+  },
+  {
+    id:'cl2', name:'バスケットボール部（工学）', category:'体育会系', score:4, members:'約25名',
+    activity:'週3回（月水金）', beginnerOK:false,
+    desc:'工学キャンパス内の体育館で練習。他キャンパスとの交流試合も年数回。体育会系だが雰囲気はアットホーム。ある程度経験者向け。',
+    tags:['スポーツ','試合あり']
+  },
+  {
+    id:'cl3', name:'ロボット研究会', category:'技術・理系', score:5, members:'約20名',
+    activity:'週2回（火木）', beginnerOK:true,
+    desc:'NHK学生ロボコン・全日本学生室内飛行ロボットコンテストなど各種大会に出場。機械・電気・情報の学生が協力して設計から製作まで行う。',
+    tags:['ロボコン','ものづくり','初心者OK']
+  },
+  {
+    id:'cl4', name:'軽音楽部', category:'音楽', score:4, members:'約40名',
+    activity:'週2〜3回（自由参加）', beginnerOK:true,
+    desc:'年2回の学祭ライブが恒例。部室でバンド練習できる環境。ジャンル問わずやりたい音楽を楽しもう。楽器未経験でも始められる。',
+    tags:['バンド','ライブ','初心者OK']
+  },
+  {
+    id:'cl5', name:'写真部', category:'文化系', score:4, members:'約15名',
+    activity:'週1回（自由）', beginnerOK:true,
+    desc:'キャンパスや姫路城など地元の風景を撮影。写真展も年1回開催。カメラの機材は部から借りられる場合もある。のんびり活動したい人向け。',
+    tags:['写真','姫路城','まったり']
+  },
+  {
+    id:'cl6', name:'ボランティアサークルHANA', category:'ボランティア', score:5, members:'約18名',
+    activity:'月2〜3回', beginnerOK:true,
+    desc:'地域の子ども向け学習支援や清掃活動。就活のアピールにもなるし、地域との繋がりが広がる。活動報告のレポートあり。',
+    tags:['地域貢献','子ども支援','就活アピール']
+  },
+  {
+    id:'cl7', name:'フットサル同好会', category:'体育会系', score:4, members:'約30名',
+    activity:'週1〜2回', beginnerOK:true,
+    desc:'ガチでもゆるくもOK。試合よりも楽しくフットサルしたい人が多い。体育館・屋外グラウンドどちらも使用。',
+    tags:['フットサル','ゆるい','初心者OK']
+  },
+  {
+    id:'cl8', name:'アニメ・漫画研究会', category:'文化系', score:3, members:'約25名',
+    activity:'週1回（木曜）', beginnerOK:true,
+    desc:'みんなで作品を語り合う。コミケサークル参加・同人誌制作も行う。趣味の合う仲間と繋がれる場所。',
+    tags:['アニメ','漫画','同人誌']
+  },
+];
+
+let currentFilter = '';
+
+function filterClubs(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderClubs();
+}
+
+function renderClubs() {
+  let clubs = [...CLUBS_DATA];
+  const reviews = DB.get('reviews',[]).filter(r=>r.type==='club');
+
+  // ユーザー投稿サークルをマージ
+  reviews.forEach(r => {
+    if (!clubs.find(c=>c.name===r.courseName)) {
+      clubs.push({
+        id:r.id, name:r.courseName, category:r.instructor||'その他', score:r.easyScore,
+        members:'不明', activity:'不明', beginnerOK:null,
+        desc:r.comment, tags:[]
+      });
+    }
+  });
+
+  if (currentFilter) clubs = clubs.filter(c=>c.category===currentFilter);
+
+  const el = document.getElementById('clubs-list');
+  el.innerHTML = clubs.length === 0
+    ? '<div class="empty-state"><span class="material-symbols-outlined">search_off</span><p>該当するサークルがありません。</p></div>'
+    : clubs.map(c => `
+        <div class="club-card fade-in">
+          <div style="display:flex;align-items:flex-start;gap:12px;">
+            <div style="flex:1;">
+              <div class="club-name">${c.name}</div>
+              <div class="club-meta">
+                <span><span class="material-symbols-outlined" style="font-size:13px;">category</span>${c.category}</span>
+                <span><span class="material-symbols-outlined" style="font-size:13px;">group</span>${c.members}</span>
+                <span><span class="material-symbols-outlined" style="font-size:13px;">schedule</span>${c.activity}</span>
+                ${c.beginnerOK !== null ? `<span style="color:${c.beginnerOK?'var(--green)':'var(--red)'}">
+                  <span class="material-symbols-outlined" style="font-size:13px;">${c.beginnerOK?'check_circle':'cancel'}</span>
+                  ${c.beginnerOK?'初心者OK':'経験者向け'}
+                </span>` : ''}
+              </div>
+              <div class="club-desc">${c.desc}</div>
+              <div style="margin-top:8px;">
+                ${c.tags.map(t=>`<span class="tag tag-brand">${t}</span>`).join('')}
+              </div>
+            </div>
+            <div style="text-align:center;flex-shrink:0;">
+              <div style="font-size:24px;font-weight:800;color:var(--brand);">${c.score}.0</div>
+              <div>${renderStars(c.score)}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+}
+
+document.addEventListener('DOMContentLoaded', renderClubs);
+</script>
+</body>
+</html>

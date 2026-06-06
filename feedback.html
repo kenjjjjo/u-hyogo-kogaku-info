@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>フィードバック一覧（管理用） — u-hyogo-kogaku.info</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<style>
+.fb-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--r-md); padding:14px 16px; margin-bottom:10px; box-shadow:var(--shadow-sm); }
+.fb-meta { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:6px; }
+.fb-cat { padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700; }
+.fb-cat-bug     { background:#fee2e2; color:#991b1b; }
+.fb-cat-info    { background:var(--brand-tint); color:var(--brand-dark); }
+.fb-cat-feature { background:#fef3c7; color:#92400e; }
+.fb-cat-other   { background:var(--surface-3); color:var(--muted); }
+.fb-msg { font-size:13px; line-height:1.7; white-space:pre-wrap; margin:6px 0; }
+.fb-detail { font-size:11px; color:var(--muted); }
+.admin-banner { background:linear-gradient(135deg,#dc2626,#b91c1c); color:#fff; padding:10px 16px; text-align:center; font-size:13px; font-weight:700; }
+.formspree-setup { background:var(--brand-tint); border:1px solid #bfdbfe; border-radius:var(--r-md); padding:14px 16px; margin-bottom:16px; }
+.formspree-setup h3 { font-size:14px; font-weight:700; color:var(--brand-dark); margin-bottom:8px; }
+.formspree-setup p { font-size:13px; color:var(--ink); line-height:1.7; }
+.formspree-setup code { background:#1e3a8a; color:#bfdbfe; padding:2px 6px; border-radius:4px; font-size:12px; }
+</style>
+</head>
+<body>
+
+<div class="admin-banner">
+  🔒 管理用ページ — このページはサイト運営者向けです（noindex設定済み）
+</div>
+
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">フィードバック管理</span>
+    </div>
+  </div>
+</header>
+
+<nav id="site-nav">
+  <div id="wrap">
+    <ul>
+      <li><a href="index.html">← トップへ戻る</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div id="wrap">
+
+    <div class="page-header">
+      <h1>フィードバック一覧</h1>
+      <p>ユーザーから受け取ったフィードバック（このブラウザのLocalStorageに保存されたもの）</p>
+    </div>
+
+    <!-- Formspree 設定ガイド -->
+    <div class="formspree-setup">
+      <h3>📧 Formspree設定（公開後にメール通知を受け取る方法）</h3>
+      <p>
+        1. <a href="https://formspree.io/" target="_blank" rel="noopener"><strong>Formspree.io</strong></a> で無料アカウントを作成<br>
+        2. 新しいフォームを作成し、<strong>フォームID</strong>（例: <code>xpwzabcd</code>）を取得<br>
+        3. 下のフィールドにIDを入力して保存すると、以降の投稿がメールで届くようになります<br>
+        4. 無料プランで月50件まで受信可能
+      </p>
+      <div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;">
+        <input type="text" id="formspree-input" placeholder="Formspree フォームID（例: xpwzabcd）" style="width:260px;" value="">
+        <button class="btn btn-primary" onclick="saveFormspreeId()">
+          <span class="material-symbols-outlined" style="font-size:15px;">save</span>保存
+        </button>
+        <span id="formspree-status" style="font-size:12px;color:var(--muted);"></span>
+      </div>
+    </div>
+
+    <!-- ツールバー -->
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap;">
+      <div style="font-size:14px;font-weight:700;">
+        <span id="fb-count">0</span> 件のフィードバック
+      </div>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <button class="btn btn-secondary" onclick="exportFeedback()">
+          <span class="material-symbols-outlined" style="font-size:15px;">download</span>CSVエクスポート
+        </button>
+        <button class="btn btn-danger" onclick="clearFeedback()">
+          <span class="material-symbols-outlined" style="font-size:15px;">delete</span>全削除
+        </button>
+      </div>
+    </div>
+
+    <!-- フィードバック一覧 -->
+    <div id="fb-list"></div>
+
+  </div>
+</main>
+
+<footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong> — 管理用ページ<br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+const CAT_MAP = {
+  bug:     { label:'🐛 バグ・エラー', cls:'fb-cat-bug' },
+  info:    { label:'📝 情報修正',     cls:'fb-cat-info' },
+  feature: { label:'💡 機能要望',     cls:'fb-cat-feature' },
+  other:   { label:'💬 その他',       cls:'fb-cat-other' },
+};
+
+function renderFeedback() {
+  const list = DB.get('feedback_list', []);
+  const el   = document.getElementById('fb-list');
+  const cnt  = document.getElementById('fb-count');
+  if (cnt) cnt.textContent = list.length;
+
+  if (!list.length) {
+    el.innerHTML = '<div class="empty-state"><span class="material-symbols-outlined">inbox</span><p>まだフィードバックはありません。</p></div>';
+    return;
+  }
+
+  el.innerHTML = list.map(fb => {
+    const cat = CAT_MAP[fb.cat] || CAT_MAP.other;
+    const date = new Date(fb.date).toLocaleString('ja-JP');
+    return `
+      <div class="fb-card">
+        <div class="fb-meta">
+          <span class="fb-cat ${cat.cls}">${cat.label}</span>
+          <span style="font-size:12px;font-weight:600;background:var(--surface-3);padding:2px 8px;border-radius:999px;">${fb.campus || '不明'}</span>
+          <span class="fb-detail">${date}</span>
+          ${fb.email ? `<a href="mailto:${fb.email}" style="font-size:12px;">📧 ${fb.email}</a>` : ''}
+        </div>
+        <div class="fb-msg">${fb.msg}</div>
+        <div class="fb-detail">
+          <span>ページ: ${fb.url}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function saveFormspreeId() {
+  const val = document.getElementById('formspree-input').value.trim();
+  DB.set('formspree_id', val);
+  const st = document.getElementById('formspree-status');
+  if (st) { st.textContent = '✅ 保存しました'; setTimeout(() => st.textContent='', 3000); }
+}
+
+function exportFeedback() {
+  const list = DB.get('feedback_list', []);
+  if (!list.length) { alert('フィードバックがありません。'); return; }
+  const header = ['日時','カテゴリ','キャンパス','メッセージ','メール','URL'];
+  const rows = list.map(fb => [
+    new Date(fb.date).toLocaleString('ja-JP'),
+    fb.cat, fb.campus, `"${(fb.msg||'').replace(/"/g,'""')}"`,
+    fb.email || '', fb.url || '',
+  ].join(','));
+  const csv = [header.join(','), ...rows].join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `feedback_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+}
+
+function clearFeedback() {
+  if (!confirm('全てのフィードバックを削除しますか？')) return;
+  DB.set('feedback_list', []);
+  renderFeedback();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderFeedback();
+  const saved = DB.get('formspree_id', '');
+  const input = document.getElementById('formspree-input');
+  if (input && saved) input.value = saved;
+});
+</script>
+</body>
+</html>

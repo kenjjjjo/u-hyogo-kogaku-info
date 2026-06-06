@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>u-hyogo-kogaku.info — 兵庫県立大学 姫路キャンパス 非公式情報サイト</title>
+<meta name="description" content="兵庫県立大学 姫路工学・環境人間キャンパスの学生による非公式情報サイト。授業の楽単・口コミ、時間割メーカー、神姫バス・電車情報、遅延情報、サークル・バイト評判まで。">
+<link rel="canonical" href="https://u-hyogo-kogaku.info/">
+<meta name="theme-color" content="#1a56db">
+<meta property="og:type" content="website">
+<meta property="og:title" content="u-hyogo-kogaku.info">
+<meta property="og:description" content="兵庫県立大学 姫路キャンパス 学生非公式情報サイト">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">姫路工学キャンパス 非公式情報</span>
+    </div>
+  </div>
+</header>
+
+<!-- キャンパスバー（app.jsが自動注入） -->
+
+<nav id="site-nav">
+  <div id="wrap">
+    <ul>
+      <li><a href="index.html" class="active">トップ</a></li>
+      <li><a href="courses.html">授業一覧</a></li>
+      <li><a href="timetable.html">時間割</a></li>
+      <li><a href="review-new.html">口コミを書く</a></li>
+      <li><a href="clubs.html">サークル</a></li>
+      <li><a href="jobs.html">バイト</a></li>
+      <li><a href="bbs.html">掲示板</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content">
+  <div id="wrap">
+
+    <h1 class="sr-only">u-hyogo-kogaku.info — 兵庫県立大学 姫路キャンパス 非公式情報サイト</h1>
+
+    <!-- ヒーローバナー -->
+    <div class="hero-banner fade-in">
+      <div class="hero-title" id="hero-title">🎓 兵庫県立大学 工学キャンパス 非公式情報サイト</div>
+      <div class="hero-sub" id="hero-sub">楽単・口コミ・時間割・バス情報・電車情報まで。全部ここで。</div>
+      <div class="hero-stats" id="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num" id="stat-reviews">-</div><div class="hero-stat-label">口コミ件数</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="stat-courses">-</div><div class="hero-stat-label">登録授業数</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="stat-posts">-</div><div class="hero-stat-label">掲示板投稿</div></div>
+      </div>
+    </div>
+
+    <!-- ━━━━ 遅延情報セクション ━━━━ -->
+    <div class="box" style="margin-bottom:16px;">
+      <div class="box-title">
+        <span class="material-symbols-outlined" aria-hidden="true">warning</span>
+        列車 遅延・運行情報
+        <span style="font-size:10px;color:var(--muted);margin-left:auto;font-weight:400;">自動更新（5分毎）</span>
+      </div>
+      <div class="box-body" style="padding:8px 10px;">
+        <div id="delay-section">
+          <div style="padding:10px;color:var(--muted);font-size:13px;">読込中...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━━ 電車情報 ━━━━ -->
+    <div class="train-station-grid">
+      <div class="box">
+        <div class="box-title">
+          <span class="material-symbols-outlined" aria-hidden="true">train</span>
+          <span id="train-label-1">姫路駅（JR山陽本線）→ 神戸・大阪方面</span>
+        </div>
+        <div class="box-body" style="padding:6px 8px;">
+          <div class="train-widget" id="train-widget-1">読込中...</div>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title">
+          <span class="material-symbols-outlined" aria-hidden="true">train</span>
+          <span id="train-label-2">姫路駅（JR山陽本線）→ 岡山・広島方面</span>
+        </div>
+        <div class="box-body" style="padding:6px 8px;">
+          <div class="train-widget" id="train-widget-2">読込中...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━━ 神姫バス ━━━━ -->
+    <div class="bus-info-card">
+      <div class="bus-info-header">
+        <div class="bus-info-title">
+          <span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
+          <span id="bus-section-title">神姫バス（姫路駅北口 ↔ 書写山）</span>
+          <span id="bus-realtime-badge" class="bus-realtime-badge fetching">⟳ 接続中...</span>
+        </div>
+        <a id="bus-vision-link" href="https://loc.bus-vision.jp/shinki/" target="_blank" rel="noopener" class="bus-busvision-btn">
+          <span class="material-symbols-outlined">open_in_new</span>バスビジョン（リアルタイム）
+        </a>
+      </div>
+      <div class="bus-info-body">
+        <div class="shuttle-grid">
+          <div>
+            <div class="shuttle-col-title" id="bus-from-label">▶ 姫路駅北口 → 書写山方面</div>
+            <div id="bus-times-to">読込中...</div>
+          </div>
+          <div>
+            <div class="shuttle-col-title" id="bus-to-label">◀ 書写山 → 姫路駅北口</div>
+            <div id="bus-times-from">読込中...</div>
+          </div>
+        </div>
+        <div class="bus-info-note" id="bus-transport-note">
+          神姫バス 書写山線（書写山ロープウェイ方面）。時刻は目安です。公式時刻表で確認してください。
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="https://www.shinkibus.co.jp/" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:12px;">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>神姫バス 公式
+          </a>
+          <a href="https://www.u-hyogo.ac.jp/campuslife/transport.html" target="_blank" rel="noopener" class="btn btn-secondary" style="font-size:12px;">
+            <span class="material-symbols-outlined" style="font-size:15px;">open_in_new</span>大学公式 交通案内
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ━━━━ 授業検索 ━━━━ -->
+    <div class="box">
+      <div class="box-title">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        授業を検索する
+      </div>
+      <div class="box-body">
+        <form id="home-search-form" class="home-search-form" onsubmit="doHomeSearch(event)">
+          <div class="home-search-field">
+            <label for="home-q">授業名</label>
+            <input type="text" id="home-q" name="q" placeholder="例: プログラミング" style="width:180px;">
+          </div>
+          <div class="home-search-field">
+            <label for="home-inst">先生名</label>
+            <input type="text" id="home-inst" name="instructor" placeholder="例: 田中" style="width:140px;">
+          </div>
+          <div class="home-search-field">
+            <label for="home-easy">楽単度（最低）</label>
+            <select id="home-easy" name="min_easy" style="width:120px;">
+              <option value="">指定なし</option>
+              <option value="4">★4以上</option>
+              <option value="4.5">★4.5以上</option>
+              <option value="5">★5のみ</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <span class="material-symbols-outlined" style="font-size:16px;">search</span>
+            検索
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ━━━━ アクティビティバー ━━━━ -->
+    <div class="activity-bar">
+      <div class="activity-item activity-online">
+        <span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">group</span></span>
+        <span class="activity-body">
+          <span class="live-dot"></span>
+          <span class="activity-num" id="live-count">0</span>
+          <span class="activity-label">人が閲覧中</span>
+        </span>
+      </div>
+      <div class="activity-item">
+        <span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">bar_chart</span></span>
+        <span class="activity-body">
+          <span class="activity-num" id="today-access">-</span>
+          <span class="activity-label">今日のアクセス</span>
+        </span>
+      </div>
+      <a href="review-new.html" class="activity-item activity-link activity-cta">
+        <span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span>
+        <span class="activity-body">
+          <span class="activity-label">口コミを書いてみよう →</span>
+        </span>
+      </a>
+      <a href="bbs.html" class="activity-item activity-link activity-cta">
+        <span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span>
+        <span class="activity-body">
+          <span class="activity-label">掲示板をのぞいてみる →</span>
+        </span>
+      </a>
+    </div>
+
+    <!-- ━━━━ ランキング ━━━━ -->
+    <div class="period-tabs">
+      <a href="#" class="active" onclick="return false;">全期間</a>
+      <a href="#" onclick="return false;">直近1年</a>
+      <a href="#" onclick="return false;">直近半年</a>
+    </div>
+    <div class="ranking-grid" id="ranking-grid"></div>
+
+    <!-- ━━━━ 最新口コミ ━━━━ -->
+    <div class="box">
+      <div class="box-title">
+        <span class="material-symbols-outlined" aria-hidden="true">rate_review</span>
+        最新の口コミ
+      </div>
+      <div class="box-body" style="padding:0 6px;overflow-x:auto;">
+        <div id="latest-reviews-wrap"></div>
+      </div>
+    </div>
+
+  </div><!-- /wrap -->
+</main>
+
+<footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong><br>
+    兵庫県立大学 姫路工学・環境人間キャンパス 学生による非公式情報サイト<br>
+    本サイトの情報は有志学生が収集・管理しており、大学公式情報とは異なる場合があります。<br>
+    重要な情報は必ず<a href="https://www.u-hyogo.ac.jp/" target="_blank" rel="noopener">公式サイト</a>でご確認ください。
+    　<a href="feedback.html">フィードバック一覧（管理用）</a><br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+// ─ ランキング ─────────────────────────────────────────
+function buildRankings() {
+  const courses = DB.get('courses', []);
+  function topN(field, n=5) {
+    return [...courses].sort((a,b) => b[field]-a[field]).slice(0,n);
+  }
+  const sections = [
+    { icon:'bolt',         title:'楽単ランキング',      field:'avgEasy',    color:'#f59e0b' },
+    { icon:'local_library', title:'充実度ランキング',    field:'avgQuality', color:'#059669' },
+    { icon:'emoji_events',  title:'総合満足ランキング',  field:'avgSatisfy', color:'#1a56db' },
+  ];
+  const rankNums = ['gold','silver','bronze','',''];
+  const grid = document.getElementById('ranking-grid');
+  if (!grid) return;
+  grid.innerHTML = sections.map(sec => {
+    const top = topN(sec.field);
+    return `
+      <div class="box">
+        <div class="box-title">
+          <span class="material-symbols-outlined" style="color:${sec.color}" aria-hidden="true">${sec.icon}</span>
+          ${sec.title}
+        </div>
+        <div class="box-body" style="padding:4px 6px;">
+          ${top.map((c,i) => `
+            <div class="ranking-item">
+              <div class="rank-num ${rankNums[i]}">${i+1}</div>
+              <div class="rank-body">
+                <div class="rank-name"><a href="courses.html?id=${c.id}">${c.name}</a></div>
+                <div class="rank-inst">${c.instructor}</div>
+                <div>
+                  ${renderStars(Math.round(c[sec.field]))}
+                  <span class="score-num">${c[sec.field].toFixed(1)}</span>
+                  <span class="rank-cnt">(${c.reviewCount}件)</span>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─ 最新口コミ ─────────────────────────────────────────
+function buildLatestReviews() {
+  const reviews = DB.get('reviews', []);
+  const wrap = document.getElementById('latest-reviews-wrap');
+  if (!wrap) return;
+  const sorted = [...reviews].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,8);
+  const typeMap = {
+    review: { label:'授業', cls:'latest-type-review' },
+    job:    { label:'バイト', cls:'latest-type-job' },
+    club:   { label:'サークル', cls:'latest-type-club' },
+    study:  { label:'留学', cls:'latest-type-study' },
+  };
+  wrap.innerHTML = `
+    <table class="data-table latest-table" style="min-width:560px;">
+      <tr><th>種別</th><th>名前</th><th>サブ情報</th><th>楽単</th><th>コメント</th><th>投稿日</th></tr>
+      ${sorted.map(r => {
+        const t = typeMap[r.type] || { label:r.type, cls:'latest-type-review' };
+        return `
+          <tr>
+            <td><span class="latest-type-badge ${t.cls}">${t.label}</span></td>
+            <td><a href="courses.html">${r.courseName}</a></td>
+            <td style="font-size:11px;color:#666;">${r.instructor}</td>
+            <td>${renderStars(r.easyScore)}</td>
+            <td style="max-width:200px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;">${r.comment}</td>
+            <td style="white-space:nowrap;">${fmtDate(r.date)}</td>
+          </tr>
+        `;
+      }).join('')}
+    </table>
+  `;
+}
+
+// ─ 統計 ───────────────────────────────────────────────
+function buildStats() {
+  const reviews = DB.get('reviews', []);
+  const courses = DB.get('courses', []);
+  const posts   = DB.get('bbs_posts', []);
+  const el = id => document.getElementById(id);
+  if (el('stat-reviews')) el('stat-reviews').textContent = reviews.length;
+  if (el('stat-courses')) el('stat-courses').textContent = courses.length;
+  if (el('stat-posts'))   el('stat-posts').textContent   = posts.length;
+  if (el('live-count'))   el('live-count').textContent   = Math.floor(Math.random()*8)+1;
+  const today = new Date().toISOString().slice(0,10);
+  const key = 'access_' + today;
+  const cnt = parseInt(localStorage.getItem(key) || '0') + 1;
+  localStorage.setItem(key, cnt);
+  if (el('today-access')) el('today-access').textContent = cnt;
+}
+
+// ─ 検索 ───────────────────────────────────────────────
+function doHomeSearch(e) {
+  e.preventDefault();
+  const params = new URLSearchParams();
+  const q = document.getElementById('home-q').value;
+  const inst = document.getElementById('home-inst').value;
+  const minEasy = document.getElementById('home-easy').value;
+  if (q) params.set('q', q);
+  if (inst) params.set('instructor', inst);
+  if (minEasy) params.set('min_easy', minEasy);
+  location.href = 'courses.html?' + params.toString();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  buildStats();
+  buildRankings();
+  buildLatestReviews();
+});
+</script>
+</body>
+</html>
