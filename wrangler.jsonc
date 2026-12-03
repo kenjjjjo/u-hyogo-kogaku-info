@@ -3,12 +3,33 @@
   "name": "u-hyogo-kogaku-info",
   "compatibility_date": "2026-06-06",
   "observability": {
-    "enabled": true
+    "enabled": false
   },
   "assets": {
-    "directory": "."
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/community/*"
+    ]
   },
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "main": "worker.mjs",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "COMMUNITY",
+        "class_name": "Community"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "community-v1",
+      "new_sqlite_classes": [
+        "Community"
+      ]
+    }
   ]
 }
