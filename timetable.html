@@ -7,6 +7,7 @@
 <meta name="description" content="兵庫県立大学 姫路工学キャンパスの時間割メーカー。授業を追加して自分だけの時間割を作ろう。">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="additions.css">
+<link rel="stylesheet" href="/community.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
@@ -34,11 +35,20 @@
   </div>
 </header>
 
-<nav id="site-nav">
+<div id="campus-bar"><div class="inner">
+  <span class="campus-label">📍 キャンパス選択</span>
+  <div class="campus-toggle" role="group" aria-label="キャンパス選択">
+    <button type="button" class="campus-btn active" data-campus="kogaku" aria-pressed="true">⚙️ 工学キャンパス</button>
+    <button type="button" class="campus-btn" data-campus="kankyou" aria-pressed="false">🌿 環境人間キャンパス</button>
+  </div>
+</div></div>
+
+<nav id="site-nav" aria-label="サイトメニュー">
   <div id="wrap">
     <ul>
       <li><a href="index.html">トップ</a></li>
-      <li><a href="/community.html?kind=exam">過去問</a></li><li><a href="/community.html?kind=review">授業口コミ</a></li>
+      <li><a href="courses.html">授業一覧</a></li>
+      <li><a href="/community.html?kind=exam">過去問</a></li>
       <li><a href="timetable.html" class="active">時間割</a></li>
       <li><a href="review-new.html">口コミを書く</a></li>
       <li><a href="clubs.html">サークル</a></li>
@@ -288,6 +298,26 @@ document.getElementById('add-modal').addEventListener('click', e => {
 });
 
 document.addEventListener('DOMContentLoaded', buildTable);
+</script>
+<script>
+(() => {
+  const buttons = document.querySelectorAll('[data-campus]');
+  function applyCampus(id) {
+    const environment = id === 'kankyou';
+    document.body.classList.toggle('campus-kankyou',environment);
+    document.getElementById('site-subtitle').textContent=environment ? '🌿 姫路環境人間キャンパス 非公式情報' : '⚙️ 姫路工学キャンパス 非公式情報';
+    for(const b of buttons) {
+      const selected=b.dataset.campus===(environment?'kankyou':'kogaku');
+      b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));
+    }
+  }
+  let saved;try{saved=localStorage.getItem('selectedCampus')}catch{}
+  applyCampus(saved);
+  for(const b of buttons) b.addEventListener('click',()=>{
+    applyCampus(b.dataset.campus);
+    try{localStorage.setItem('selectedCampus',b.dataset.campus)}catch{}
+  });
+})();
 </script>
 </body>
 </html>

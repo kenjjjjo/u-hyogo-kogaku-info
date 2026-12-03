@@ -1,28 +1,136 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>書写キャンパスナビ | 兵庫県立大学 姫路工学キャンパス非公式</title>
-<meta name="description" content="兵庫県立大学 姫路工学キャンパスの学生有志による、過去問・授業口コミ・バイト・通学情報の共有サイト。">
-<link rel="stylesheet" href="/community.css"></head>
-<body><header class="top"><div class="wrap"><a class="brand" href="/">書写キャンパスナビ</a><nav class="nav" aria-label="サイト"><a href="/community.html?kind=exam">過去問</a><a href="#transit">公式時刻表</a><a href="/timetable.html">時間割メーカー</a></nav></div></header>
-<main class="wrap"><section class="hero"><p class="eyebrow">兵庫県立大学 / 姫路工学キャンパス / 非公式</p>
-<h1>書写の学生でつくる<br>キャンパスナビ</h1>
-<p>過去問から今日の通学まで。先輩のメモを探して、自分が見つけた情報も次の人に残そう。</p>
-<div class="actions"><a class="btn main" href="/community.html?kind=exam">過去問を探す →</a><a class="btn" href="/community.html?kind=exam&amp;post=1">＋ 過去問を投稿</a></div></section>
-<section aria-labelledby="home-community"><h2 id="home-community">学生の投稿を探す</h2><div class="grid">
-<article class="card"><span class="kicker">01 / 授業</span><h3>授業口コミ</h3><p>課題量、評価方法、受けてみた感想。授業選びの参考に。</p><div class="actions"><a class="btn" href="/community.html?kind=review">口コミを見る</a><a href="https://www.u-hyogo.ac.jp/campuslife/syllabus/">大学公式シラバス ↗</a></div></article>
-<article class="card"><span class="kicker">02 / だれでも投稿</span><h3>バイト情報</h3><p>書写・姫路周辺の募集情報。求人元の公式ページと一緒に共有。</p><a class="btn" href="/community.html?kind=job">求人情報を見る</a></article>
-<article class="card"><span class="kicker">03 / 通学</span><h3>通学メモ</h3><p>バスの乗り場、乗り換え、雨の日の工夫など、学生の体験を共有。</p><a class="btn" href="/community.html?kind=transit">通学メモを見る</a></article>
-<article class="card"><span class="kicker">04 / キャンパス</span><h3>学生掲示板</h3><p>サークル紹介やイベント、キャンパス生活を共有。</p><a class="btn" href="/community.html?kind=campus">掲示板を見る</a></article>
-</div></section>
-<section id="transit" aria-labelledby="home-transit"><h2 id="home-transit">バス・電車の公式時刻表</h2><p class="muted">曜日・休講日・運休で変わります。当日の出発時刻は各事業者のページで確認してください。</p>
-<div class="grid"><article class="card"><span class="kicker">BUS / 神姫バス</span><h3>姫路駅北口 ↔ 県立大工学部</h3><p>姫路駅で神姫バスに乗り換え、「県立大工学部」で下車。大学の案内では約25分です。</p><div class="actions">
-<a class="btn" href="https://navi.shinkibus.jp/jikoku/timetable?generation=2026-04-01&amp;pcode=18&amp;tcode=20000">姫路駅北口 18番のりば ↗</a>
-<a class="btn" href="https://navi.shinkibus.jp/">往復の検索・運行案内 ↗</a>
-<a href="https://www.eng.u-hyogo.ac.jp/access/index.html">大学公式の乗り場案内 ↗</a></div></article>
-<article class="card"><span class="kicker">TRAIN / 姫路駅</span><h3>JR姫路・山陽姫路</h3><p>乗る方面・日付を選んで検索できます。</p><div class="actions">
-<a class="btn" href="https://timetable.jr-odekake.net/cgi-bin/mydia_sp.cgi?EID=0610619&amp;FN=0&amp;MD=3">JR姫路駅 時刻表 ↗</a>
-<a class="btn" href="https://www.sanyo-railway.co.jp/railway/search/timetable/form.html">山陽電車 時刻表 ↗</a>
-<a href="https://trafficinfo.westjr.co.jp/kinki.html">JR西日本 運行情報 ↗</a></div></article></div>
-</section></main>
-<footer><div class="wrap">学生有志による非公式サイトです。大学や交通事業者とは関係ありません。重要な情報は公式ページで確認してください。</div></footer>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>u-hyogo-kogaku.info — 兵庫県立大学 姫路キャンパス 非公式情報サイト</title>
+<meta name="description" content="兵庫県立大学 姫路工学・環境人間キャンパスの学生による非公式情報サイト。過去問、授業口コミ、時間割メーカー、神姫バス・電車の公式時刻表、サークル・バイト情報。">
+<link rel="stylesheet" href="/community.css">
+<meta name="theme-color" content="#1a56db">
+<meta property="og:type" content="website">
+<meta property="og:title" content="u-hyogo-kogaku.info">
+<meta property="og:description" content="兵庫県立大学 姫路キャンパス 学生非公式情報サイト">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+</head>
+<body>
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="/index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">姫路工学キャンパス 非公式情報</span>
+    </div>
+  </div>
+</header>
+
+<div id="campus-bar"><div class="inner">
+  <span class="campus-label">📍 キャンパス選択</span>
+  <div class="campus-toggle" role="group" aria-label="キャンパス選択">
+    <button type="button" class="campus-btn active" data-campus="kogaku" aria-pressed="true">⚙️ 工学キャンパス</button>
+    <button type="button" class="campus-btn" data-campus="kankyou" aria-pressed="false">🌿 環境人間キャンパス</button>
+  </div>
+</div></div>
+
+<nav id="site-nav" aria-label="サイトメニュー">
+  <div id="wrap">
+    <ul>
+      <li><a href="/index.html" class="active">トップ</a></li>
+      <li><a href="/courses.html" data-nav="review">授業一覧</a></li>
+      <li><a href="/community.html?kind=exam" data-nav="exam">過去問</a></li>
+      <li><a href="/timetable.html" data-nav="timetable">時間割</a></li>
+      <li><a href="/review-new.html" data-nav="compose">口コミを書く</a></li>
+      <li><a href="/clubs.html" data-nav="campus">サークル</a></li>
+      <li><a href="/jobs.html" data-nav="job">バイト</a></li>
+      <li><a href="/bbs.html" data-nav="bbs">掲示板</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content"><div id="wrap">
+  <section class="hero-banner fade-in">
+    <h1 class="hero-title" id="hero-title">🎓 兵庫県立大学 工学キャンパス 非公式情報サイト</h1>
+    <p class="hero-sub">過去問・口コミ・時間割・バス情報・電車情報まで。全部ここで。</p>
+    <div class="hero-stats">
+      <a class="btn btn-invert" href="/community.html?kind=exam">過去問を探す</a>
+      <a class="btn btn-invert" href="/community.html?kind=exam&amp;post=1">＋ 過去問を投稿</a>
+      <a class="btn btn-glass" href="#transit">交通情報</a>
+    </div>
+  </section>
+  <div id="transit">
+<section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">warning</span>列車 遅延・運行情報</h2><div class="box-body"><div class="campus-actions"><a class="btn btn-secondary" href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener">JR西日本の運行情報 ↗</a><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/index.html" target="_blank" rel="noopener">山陽電車の運行情報 ↗</a></div></div></section><div class="train-station-grid"><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">train</span>姫路駅（JR山陽本線・姫新線・播但線）</h2><div class="box-body"><a class="btn btn-secondary" href="https://timetable.jr-odekake.net/cgi-bin/mydia_sp.cgi?EID=0610619&amp;FN=0&amp;MD=3" target="_blank" rel="noopener">JR姫路駅の時刻表 ↗</a></div></section><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">train</span>山陽姫路駅・手柄駅（山陽電車）</h2><div class="box-body"><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/search/timetable/form.html" target="_blank" rel="noopener">山陽電車の時刻表 ↗</a></div></section></div><section class="bus-info-card">
+  <div class="bus-info-header"><h2 class="bus-info-title"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
+  <span id="bus-heading">神姫バス（姫路駅北口 ↔ 県立大工学部）</span></h2>
+  <a href="https://loc.bus-vision.jp/shinki/" target="_blank" rel="noopener" class="bus-busvision-btn">バスビジョン（リアルタイム） ↗</a></div>
+  <div class="bus-info-body" id="bus-kogaku">
+    <div class="shuttle-grid">
+      <div><div class="shuttle-col-title">▶ 姫路駅北口 → 県立大工学部</div><a class="btn btn-secondary" href="https://navi.shinkibus.jp/jikoku/timetable?generation=2026-04-01&amp;pcode=18&amp;tcode=20000" target="_blank" rel="noopener">姫路駅北口 18番のりば ↗</a></div>
+      <div><div class="shuttle-col-title">◀ 県立大工学部 → 姫路駅北口</div><a class="btn btn-secondary" href="https://navi.shinkibus.jp/" target="_blank" rel="noopener">神姫バスで帰りの便を検索 ↗</a></div>
+    </div><p class="bus-info-note">休講日・曜日・運休にご注意ください。当日の時刻は神姫バス公式で確認してください。</p>
+    <div class="campus-actions"><a class="btn btn-secondary" href="https://www.eng.u-hyogo.ac.jp/access/index.html" target="_blank" rel="noopener">大学公式の乗り場案内 ↗</a><a class="btn btn-secondary" href="https://navi.shinkibus.jp/" target="_blank" rel="noopener">神姫バス公式 ↗</a></div>
+  </div>
+  <div class="bus-info-body" id="bus-kankyou" hidden><p>環境人間キャンパスへの最寄り駅・徒歩ルートは大学公式のアクセス案内で確認できます。</p>
+    <div class="campus-actions"><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/about/access/" target="_blank" rel="noopener">大学公式のアクセス案内 ↗</a><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/search/timetable/form.html" target="_blank" rel="noopener">山陽電車の公式時刻表 ↗</a></div>
+  </div>
+</section></div><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">search</span>授業を検索する</h2><div class="box-body"><form class="home-search-form" action="/community.html" method="get">
+<input type="hidden" name="kind" value="review"><div class="home-search-field"><label for="home-q">授業名・キーワード</label><input id="home-q" type="text" name="q" maxlength="100" placeholder="例：材料力学"></div><button class="btn btn-primary" type="submit">検索</button><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/campuslife/syllabus/">大学公式シラバス ↗</a></form></div></section><div class="activity-bar" aria-label="学生投稿のショートカット">
+<a href="/review-new.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span><span class="activity-body"><span class="activity-label">口コミを書いてみよう →</span></span></a><a href="/jobs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">work</span></span><span class="activity-body"><span class="activity-label">バイトを見る →</span></span></a><a href="/community.html?kind=transit" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span></span><span class="activity-body"><span class="activity-label">通学メモを見る →</span></span></a><a href="/bbs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span><span class="activity-body"><span class="activity-label">掲示板をのぞいてみる →</span></span></a></div><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">rate_review</span>最新の口コミ</h2><div class="box-body"><div id="latest-reviews-wrap" class="campus-latest" role="status">読み込み中…</div><a class="btn btn-secondary" href="/courses.html">口コミ一覧へ</a></div></section></div></main><footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong><br>
+    兵庫県立大学 姫路工学・環境人間キャンパス 学生による非公式情報サイト<br>
+    本サイトの情報は有志学生が収集・管理しており、大学公式情報とは異なる場合があります。<br>
+    重要な情報は必ず<a href="https://www.u-hyogo.ac.jp/" target="_blank" rel="noopener">公式サイト</a>でご確認ください。<br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const buttons = document.querySelectorAll('[data-campus]');
+  function selectCampus(value) {
+    const k = value === 'kankyou';
+    document.body.classList.toggle('campus-kankyou', k);
+    document.getElementById('hero-title').textContent = k ? '🎓 兵庫県立大学 環境人間キャンパス 非公式情報サイト' : '🎓 兵庫県立大学 工学キャンパス 非公式情報サイト';
+    document.getElementById('site-subtitle').textContent = k ? '🌿 姫路環境人間キャンパス 非公式情報' : '⚙️ 姫路工学キャンパス 非公式情報';
+    document.getElementById('bus-heading').textContent = k ? '環境人間キャンパスへのアクセス' : '神姫バス（姫路駅北口 ↔ 県立大工学部）';
+    document.getElementById('bus-kogaku').hidden = k;
+    document.getElementById('bus-kankyou').hidden = !k;
+    buttons.forEach(b => {
+      const active = b.dataset.campus === (k ? 'kankyou' : 'kogaku');
+      b.classList.toggle('active',active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+  }
+  let initial; try { initial = localStorage.getItem('selectedCampus'); } catch {}
+  selectCampus(initial);
+  buttons.forEach(b => b.addEventListener('click', () => {
+    selectCampus(b.dataset.campus);
+    try { localStorage.setItem('selectedCampus', b.dataset.campus); } catch {}
+  }));
+  const latest = document.getElementById('latest-reviews-wrap');
+  fetch('/api/community/posts?kind=review',{cache:'no-store'}).then(r=>{
+    if (!r.ok) throw new Error();
+    return r.json();
+  }).then(({posts})=>{
+    if (!posts.length) { latest.textContent = '公開された口コミはまだありません。'; return; }
+    const ul=document.createElement('ul');
+    for (const post of posts.slice(0,5)) {
+      const item=document.createElement('li');
+      const a=document.createElement('a');
+      a.href='/community.html?kind=review&q='+encodeURIComponent(post.title);a.textContent=post.title;item.append(a);
+      const detail=document.createElement('span');detail.textContent=' '+post.body.slice(0,100)+(post.body.length>100?'…':'');item.append(detail);ul.append(item);
+    }
+    latest.replaceChildren(ul);
+  }).catch(()=>{ latest.textContent = '口コミを読み込めませんでした。'; });
+})();
+</script>
 </body></html>
