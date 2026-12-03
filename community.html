@@ -1,13 +1,68 @@
-<!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>過去問・学生の投稿 | 書写キャンパスナビ</title><link rel="stylesheet" href="/community.css"><script src="/community.js" defer></script></head>
-<body><header class="top"><div class="wrap"><a class="brand" href="/">書写キャンパスナビ</a><nav class="nav" aria-label="サイト"><a href="/#transit">公式時刻表</a><a href="/timetable.html">時間割メーカー</a></nav></div></header>
-<main class="wrap">
-<section class="hero"><p class="eyebrow">姫路工学キャンパス・学生有志 / 非公式</p><h1 id="hero-title">過去問ライブラリ</h1><p id="hero-description">科目・年度で過去問や出題傾向を探す。公開許可のある資料や、自分で整理した学習メモを次の人に残そう。</p><button type="button" class="btn main" id="new-post" aria-expanded="false" aria-controls="compose">＋ 過去問を投稿</button></section>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>過去問・学生の投稿 | u-hyogo-kogaku.info</title>
+<meta name="description" content="兵庫県立大学 姫路工学・環境人間キャンパスの学生による非公式情報サイト。過去問、授業口コミ、時間割メーカー、神姫バス・電車の公式時刻表、サークル・バイト情報。">
+<link rel="stylesheet" href="/community.css">
+<meta name="theme-color" content="#1a56db">
+<meta property="og:type" content="website">
+<meta property="og:title" content="u-hyogo-kogaku.info">
+<meta property="og:description" content="兵庫県立大学 姫路キャンパス 学生非公式情報サイト">
+<meta property="og:locale" content="ja_JP">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="additions.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200">
+<script src="/community.js" defer></script>
+</head>
+<body>
+<div id="unofficial-notice">
+  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+  本サイトは学生による非公式サイトです。兵庫県立大学とは一切関係ありません。
+</div>
+
+<header id="site-header">
+  <div id="wrap">
+    <div style="display:flex;align-items:center;">
+      <a href="/index.html" id="site-title">u-hyogo-kogaku.info</a>
+      <span id="site-subtitle">姫路工学キャンパス 非公式情報</span>
+    </div>
+  </div>
+</header>
+
+<div id="campus-bar"><div class="inner">
+  <span class="campus-label">📍 キャンパス選択</span>
+  <div class="campus-toggle" role="group" aria-label="キャンパス選択">
+    <button type="button" class="campus-btn active" data-campus="kogaku" aria-pressed="true">⚙️ 工学キャンパス</button>
+    <button type="button" class="campus-btn" data-campus="kankyou" aria-pressed="false">🌿 環境人間キャンパス</button>
+  </div>
+</div></div>
+
+<nav id="site-nav" aria-label="サイトメニュー">
+  <div id="wrap">
+    <ul>
+      <li><a href="/index.html">トップ</a></li>
+      <li><a href="/courses.html" data-nav="review">授業一覧</a></li>
+      <li><a href="/community.html?kind=exam" data-nav="exam">過去問</a></li>
+      <li><a href="/timetable.html" data-nav="timetable">時間割</a></li>
+      <li><a href="/review-new.html" data-nav="compose">口コミを書く</a></li>
+      <li><a href="/clubs.html" data-nav="campus">サークル</a></li>
+      <li><a href="/jobs.html" data-nav="job">バイト</a></li>
+      <li><a href="/bbs.html" data-nav="bbs">掲示板</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main-content"><div id="wrap" class="community-page">
+<section class="hero-banner community-hero"><p class="community-eyebrow">学生有志 / 非公式</p><h1 class="hero-title" id="hero-title">過去問ライブラリ</h1><p class="hero-sub" id="hero-description">科目・年度で過去問や出題傾向を探す。公開許可のある資料や、自分で整理した学習メモを次の人に残そう。</p><button type="button" class="btn btn-primary" id="new-post" aria-expanded="false" aria-controls="compose">＋ 過去問を投稿</button></section>
 <nav class="tabs" id="kinds" aria-label="投稿カテゴリ">
 <a href="/community.html?kind=exam" data-kind="exam">過去問</a><a href="/community.html?kind=review" data-kind="review">授業口コミ</a>
 <a href="/community.html?kind=job" data-kind="job">バイト情報</a><a href="/community.html?kind=transit" data-kind="transit">通学メモ</a><a href="/community.html?kind=campus" data-kind="campus">学生掲示板</a></nav>
-<section class="card" id="compose" hidden><h2 id="form-heading">新規投稿</h2><p class="muted">ログイン不要。投稿は管理者が確認するまでは公開されません。</p>
+<section class="box community-panel" id="compose" hidden><h2 id="form-heading">新規投稿</h2><p class="muted">ログイン不要。投稿は管理者が確認するまでは公開されません。</p>
 <form id="new-form" class="stack" enctype="multipart/form-data">
 <input type="hidden" name="kind">
 <div class="formgrid">
@@ -23,15 +78,46 @@
 <label id="attachment-field">公開許可のある資料（任意・PDF / JPEG / PNG・1 MB以下）<input type="file" name="file" accept="application/pdf,image/jpeg,image/png"></label>
 <p class="note" id="rules">公開範囲はインターネット全体です。公開してよい自作メモ・資料だけ投稿してください。許可のない試験問題、未公開・実施前の試験、学生番号や氏名などの個人情報は載せないでください。時間や募集条件は元の情報も確認してください。</p>
 <label><input type="checkbox" name="consent" required>共有ルールを守り、インターネットに公開されることに同意します。</label>
-<div class="actions"><button class="btn main" type="submit">確認待ちとして送信</button><button class="btn" type="button" id="cancel-post">閉じる</button></div>
+<div class="actions"><button class="btn btn-primary" type="submit">確認待ちとして送信</button><button class="btn btn-secondary" type="button" id="cancel-post">閉じる</button></div>
 </form><p id="form-status" aria-live="polite"></p></section>
 <section aria-labelledby="list-title"><h2 id="list-title">公開された投稿</h2>
-<form class="card toolbar" id="search-form"><label>キーワード<input name="q" type="search" maxlength="100" placeholder="科目名など"></label>
+<form class="box community-panel toolbar" id="search-form"><label>キーワード<input name="q" type="search" maxlength="100" placeholder="科目名など"></label>
 <label id="filter-year">年度（任意）<input name="year" type="number" min="1900" max="2099" step="1" placeholder="2025"></label>
-<button class="btn" type="submit">検索</button></form>
-<p id="list-status" role="status"></p><div id="posts"></div><button type="button" id="next" class="btn" hidden>次の20件</button></section>
-<section id="manage" hidden class="card"><h2>投稿の管理</h2><form id="admin-form" class="toolbar"><label>管理キー<input type="password" id="admin-key" autocomplete="off" required></label>
+<button class="btn btn-secondary" type="submit">検索</button></form>
+<p id="list-status" role="status"></p><div id="posts"></div><button type="button" id="next" class="btn btn-secondary" hidden>次の20件</button></section>
+<section id="manage" hidden class="box community-panel"><h2>投稿の管理</h2><form id="admin-form" class="toolbar"><label>管理キー<input type="password" id="admin-key" autocomplete="off" required></label>
 <label>表示<select id="admin-state"><option value="pending">確認待ち</option><option value="published">公開済み・通報</option></select></label>
-<button class="btn" type="submit">読み込む</button></form><p id="admin-status" role="status"></p><div id="admin-posts"></div><button type="button" id="admin-next" class="btn" hidden>次の30件</button></section>
+<button class="btn btn-secondary" type="submit">読み込む</button></form><p id="admin-status" role="status"></p><div id="admin-posts"></div><button type="button" id="admin-next" class="btn btn-secondary" hidden>次の30件</button></section>
 <noscript><p>閲覧・投稿にはJavaScriptが必要です。</p></noscript>
-</main><footer><div class="wrap">学生有志の非公式サイトです。内容は投稿者の情報・感想であり、大学や事業者の公式情報ではありません。通報は各投稿から送れます。</div></footer></body></html>
+</div></main>
+<footer id="site-footer">
+  <div id="wrap">
+    <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong><br>
+    兵庫県立大学 姫路工学・環境人間キャンパス 学生による非公式情報サイト<br>
+    本サイトの情報は有志学生が収集・管理しており、大学公式情報とは異なる場合があります。<br>
+    重要な情報は必ず<a href="https://www.u-hyogo.ac.jp/" target="_blank" rel="noopener">公式サイト</a>でご確認ください。<br>
+    <span style="font-size:11px;opacity:.5;">© 2025 u-hyogo-kogaku.info — 非公式</span>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const buttons = document.querySelectorAll('[data-campus]');
+  function applyCampus(id) {
+    const environment = id === 'kankyou';
+    document.body.classList.toggle('campus-kankyou',environment);
+    document.getElementById('site-subtitle').textContent=environment ? '🌿 姫路環境人間キャンパス 非公式情報' : '⚙️ 姫路工学キャンパス 非公式情報';
+    for(const b of buttons) {
+      const selected=b.dataset.campus===(environment?'kankyou':'kogaku');
+      b.classList.toggle('active',selected);b.setAttribute('aria-pressed',String(selected));
+    }
+  }
+  let saved;try{saved=localStorage.getItem('selectedCampus')}catch{}
+  applyCampus(saved);
+  for(const b of buttons) b.addEventListener('click',()=>{
+    applyCampus(b.dataset.campus);
+    try{localStorage.setItem('selectedCampus',b.dataset.campus)}catch{}
+  });
+})();
+</script>
+</body></html>

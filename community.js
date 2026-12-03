@@ -13,8 +13,10 @@ const [heading,description,short,titleLabel,detailLabel,bodyLabel] = data[kind];
 const form = by("new-form"), search = by("search-form");
 const year = new Date().getFullYear();
 let page = 0, adminPage = 0, version = 0, adminVersion = 0;
-by("hero-title").textContent=heading; document.title=heading+" | 書写キャンパスナビ";
+by("hero-title").textContent=heading; document.title=heading+" | u-hyogo-kogaku.info";
 by("hero-description").textContent=description;
+const activeNav = p.get("post")==="1" && kind==="review" ? "compose" : kind==="campus" ? (p.get("section")==="clubs" ? "campus" : "bbs") : kind;
+for (const a of document.querySelectorAll("[data-nav]")) if(a.dataset.nav===activeNav) {a.classList.add("active");a.setAttribute("aria-current","page");}
 by("new-post").textContent="＋ "+short+"を投稿";
 by("form-heading").textContent=short+"を投稿";
 by("title-label").textContent=titleLabel;
@@ -45,16 +47,16 @@ async function api(route, options={}){
 const date = new Intl.DateTimeFormat("ja-JP",{dateStyle:"medium",timeZone:"Asia/Tokyo"});
 const adminHeaders=()=>({authorization:"Bearer "+by("admin-key").value.trim()});
 function makePost(post, admin=false){
-  const box=el("article",null,"post card");
+  const box=el("article",null,"post box community-panel");
   box.append(el("p",[post.reported?"通報あり":null,data[post.kind][2],post.year?post.year+"年度":null,post.exam_type,date.format(new Date(post.created))].filter(Boolean).join(" · "),"meta"),el("h3",post.title));
   if(post.detail) box.append(el("p",post.detail,"meta"));
   box.append(el("p",post.body,"post-body"));
   const actions=el("div",null,"actions");
   if(post.url && new URL(post.url).protocol==="https:"){
-    const a=el("a","掲載元・参考リンク ↗","btn");a.href=post.url;a.target="_blank";a.rel="noopener noreferrer";actions.append(a);
+    const a=el("a","掲載元・参考リンク ↗","btn btn-secondary");a.href=post.url;a.target="_blank";a.rel="noopener noreferrer";actions.append(a);
   }
   if(post.file_type){
-    const file=el(admin?"button":"a","添付資料をダウンロード","btn");
+    const file=el(admin?"button":"a","添付資料をダウンロード","btn btn-secondary");
     if(admin){file.type="button";file.onclick=async()=>{
       try{const res=await fetch("/api/community/admin/file/"+post.id,{headers:adminHeaders()});if(!res.ok)throw Error();
       const object=URL.createObjectURL(await res.blob());const link=el("a");link.href=object;
@@ -64,13 +66,13 @@ function makePost(post, admin=false){
     actions.append(file);
   }
   if(!admin){
-    const report=el("button","通報","btn");report.type="button";
+    const report=el("button","通報","btn btn-secondary");report.type="button";
     report.onclick=async()=>{if(!confirm("著作権・個人情報などの問題として管理者に知らせますか？"))return;report.disabled=true;
       try{await api("report/"+post.id,{method:"POST"});report.textContent="通報済み"}catch(e){report.textContent=e.message;report.disabled=false}};
     actions.append(report);
   }else{
     for(const [action,label] of (post.status==="pending"?[["publish","公開"],["delete","削除"]]:[["delete","非公開にして削除"]])){
-      const button=el("button",label,"btn");button.type="button";
+      const button=el("button",label,"btn btn-secondary");button.type="button";
       button.onclick=async()=>{if(!confirm(label+"しますか？"))return;button.disabled=true;
         try{await api("admin/"+action+"/"+post.id,{method:"POST",headers:adminHeaders()});adminPage=0;await loadAdmin()}
         catch(e){by("admin-status").textContent=e.message;button.disabled=false}};
@@ -105,7 +107,7 @@ async function loadAdmin(){
   catch(e){if(request===adminVersion)by("admin-status").textContent=e.message}
 }
 if(p.get("manage")==="1"){
-  by("manage").hidden=false;document.querySelector("section[aria-labelledby=list-title]").hidden=true;
+  by("manage").hidden=false;by("new-post").hidden=true;by("compose").hidden=true;document.querySelector("section[aria-labelledby=list-title]").hidden=true;
   by("admin-form").onsubmit=e=>{e.preventDefault();adminPage=0;loadAdmin()};
   by("admin-next").onclick=()=>{adminPage++;loadAdmin()};
   by("manage").scrollIntoView();
