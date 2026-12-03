@@ -1,0 +1,12 @@
+# Publish only the user-facing site. Keep new files private by default.
+*
+!/index.html
+!/courses.html
+!/timetable.html
+!/review-new.html
+!/clubs.html
+!/jobs.html
+!/bbs.html
+!/app.js
+!/style.css
+!/additions.css
