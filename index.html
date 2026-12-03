@@ -67,21 +67,81 @@
     </div>
   </section>
   <div id="transit">
-<section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">warning</span>列車 遅延・運行情報</h2><div class="box-body"><div class="campus-actions"><a class="btn btn-secondary" href="https://trafficinfo.westjr.co.jp/kinki.html" target="_blank" rel="noopener">JR西日本の運行情報 ↗</a><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/index.html" target="_blank" rel="noopener">山陽電車の運行情報 ↗</a></div></div></section><div class="train-station-grid"><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">train</span>姫路駅（JR山陽本線・姫新線・播但線）</h2><div class="box-body"><a class="btn btn-secondary" href="https://timetable.jr-odekake.net/cgi-bin/mydia_sp.cgi?EID=0610619&amp;FN=0&amp;MD=3" target="_blank" rel="noopener">JR姫路駅の時刻表 ↗</a></div></section><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">train</span>山陽姫路駅・手柄駅（山陽電車）</h2><div class="box-body"><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/search/timetable/form.html" target="_blank" rel="noopener">山陽電車の時刻表 ↗</a></div></section></div><section class="bus-info-card">
-  <div class="bus-info-header"><h2 class="bus-info-title"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
-  <span id="bus-heading">神姫バス（姫路駅北口 ↔ 県立大工学部）</span></h2>
-  <a href="https://loc.bus-vision.jp/shinki/" target="_blank" rel="noopener" class="bus-busvision-btn">バスビジョン（リアルタイム） ↗</a></div>
-  <div class="bus-info-body" id="bus-kogaku">
-    <div class="shuttle-grid">
-      <div><div class="shuttle-col-title">▶ 姫路駅北口 → 県立大工学部</div><a class="btn btn-secondary" href="https://navi.shinkibus.jp/jikoku/timetable?generation=2026-04-01&amp;pcode=18&amp;tcode=20000" target="_blank" rel="noopener">姫路駅北口 18番のりば ↗</a></div>
-      <div><div class="shuttle-col-title">◀ 県立大工学部 → 姫路駅北口</div><a class="btn btn-secondary" href="https://navi.shinkibus.jp/" target="_blank" rel="noopener">神姫バスで帰りの便を検索 ↗</a></div>
-    </div><p class="bus-info-note">休講日・曜日・運休にご注意ください。当日の時刻は神姫バス公式で確認してください。</p>
-    <div class="campus-actions"><a class="btn btn-secondary" href="https://www.eng.u-hyogo.ac.jp/access/index.html" target="_blank" rel="noopener">大学公式の乗り場案内 ↗</a><a class="btn btn-secondary" href="https://navi.shinkibus.jp/" target="_blank" rel="noopener">神姫バス公式 ↗</a></div>
+    <section class="box" aria-labelledby="traffic-status">
+      <h2 class="box-title" id="traffic-status"><span class="material-symbols-outlined" aria-hidden="true">warning</span>遅延・運休・現在位置（公式）</h2>
+      <div class="box-body">
+        <p class="bus-info-note">時刻表は予定です。遅れ・運休は出発前に各社の公式情報を確認してください。掲載がない場合も、遅れがないとは限りません。</p>
+        <div class="campus-actions">
+          <a class="btn btn-secondary" href="https://trafficinfo.westjr.co.jp/" target="_blank" rel="noopener">JR西日本：遅延・運休 ↗</a>
+          <a class="btn btn-secondary" href="https://www.train-guide.westjr.co.jp/" target="_blank" rel="noopener">JR西日本：列車の位置・遅れ ↗</a>
+          <a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/info.html" target="_blank" rel="noopener">山陽電車：運行情報 ↗</a>
+          <a class="btn btn-secondary" href="https://shinkibus.co.jp/sys/lines/index" target="_blank" rel="noopener">神姫バス：路線バスの運休・迂回 ↗</a>
+        </div>
+      </div>
+    </section>
+    <div class="train-station-grid">
+      <section class="box" aria-labelledby="jr-timetable-heading">
+        <h2 class="box-title" id="jr-timetable-heading"><span class="material-symbols-outlined" aria-hidden="true">train</span>JR姫路駅の公式時刻表</h2>
+        <div class="box-body">
+          <div id="jr-date-control" class="home-search-field" hidden>
+            <label for="jr-date">乗る日（日本時間・指定なしは公式の当日表示）</label>
+            <input type="date" id="jr-date" aria-describedby="jr-date-note">
+            <p class="bus-info-note" id="jr-date-note">日付を選ぶと、下のリンクがその日の時刻表を開きます。</p>
+          </div>
+          <div class="campus-actions">
+            <a class="btn btn-secondary" data-jr-date href="https://timetable.jr-odekake.net/station-timetable/2863012001" target="_blank" rel="noopener">JR神戸線：三ノ宮・大阪 ↗</a>
+            <a class="btn btn-secondary" data-jr-date href="https://timetable.jr-odekake.net/station-timetable/2863022001" target="_blank" rel="noopener">山陽本線：相生・岡山方面 ↗</a>
+            <a class="btn btn-secondary" data-jr-date href="https://timetable.jr-odekake.net/station-timetable/2863037001" target="_blank" rel="noopener">播但線：寺前・和田山 ↗</a>
+            <a class="btn btn-secondary" data-jr-date href="https://timetable.jr-odekake.net/station-timetable/2863038001" target="_blank" rel="noopener">姫新線：佐用・津山 ↗</a>
+          </div>
+        </div>
+      </section>
+      <section class="box" aria-labelledby="sanyo-timetable-heading">
+        <h2 class="box-title" id="sanyo-timetable-heading"><span class="material-symbols-outlined" aria-hidden="true">train</span>山陽電車の公式時刻表</h2>
+        <div class="box-body">
+          <p class="bus-info-note">駅を選び、平日／土休日と方面を確認。</p>
+          <div class="campus-actions">
+            <a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/station/himeji.html" target="_blank" rel="noopener">山陽姫路駅 ↗</a>
+            <a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/station/tegara.html" target="_blank" rel="noopener">手柄駅 ↗</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="bus-info-card" aria-labelledby="bus-heading">
+      <div class="bus-info-header">
+        <h2 class="bus-info-title"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span>
+          <span id="bus-heading">神姫バス（姫路駅北口 ↔ 県立大工学部）</span></h2>
+        <a href="https://navi.shinkibus.jp/" target="_blank" rel="noopener" class="bus-busvision-btn">神姫バスNavi：便ごとの遅れ ↗</a>
+      </div>
+      <div class="bus-info-body" id="bus-kogaku">
+        <div class="shuttle-grid">
+          <div>
+            <div class="shuttle-col-title">▶ 行き：姫路駅北口 → 県立大工学部</div>
+            <p class="bus-info-note">一般路線（41〜45系統）は北口18番。大学案内では直行便は13番で、大学の休校日は運休。直行便に乗る日は駅の案内も確認してください。</p>
+            <a class="btn btn-secondary" href="https://navi.shinkibus.jp/jikoku/timetable?tcode=20000&amp;pcode=18" target="_blank" rel="noopener">姫路駅北口発：方面別時刻表 ↗</a>
+          </div>
+          <div>
+            <div class="shuttle-col-title">◀ 帰り：県立大工学部 → 姫路駅北口</div>
+            <p class="bus-info-note">同じバス停名でも反対方面があります。帰りは「姫路駅方面」を確認してください。</p>
+            <a class="btn btn-secondary" href="https://navi.shinkibus.jp/jikoku/timetable?tcode=20240&amp;pcode=2" target="_blank" rel="noopener">県立大工学部発：姫路駅方面の時刻表 ↗</a>
+          </div>
+        </div>
+        <p class="bus-info-note">休講日・臨時ダイヤや、便ごとの遅れを調べるときは、神姫バスNaviで出発・到着に「姫路駅（北口）」「県立大工学部」を指定し、乗る日・時刻を選んでください。</p>
+        <div class="campus-actions">
+          <a class="btn btn-secondary" href="https://www.eng.u-hyogo.ac.jp/access/index.html" target="_blank" rel="noopener">大学公式：乗り場案内 ↗</a>
+          <a class="btn btn-secondary" href="https://navi.shinkibus.jp/" target="_blank" rel="noopener">神姫バスNavi：時刻・運賃検索 ↗</a>
+        </div>
+      </div>
+      <div class="bus-info-body" id="bus-kankyou" hidden>
+        <p>環境人間キャンパスへの最寄り駅・徒歩ルートは大学公式の案内で、当日ダイヤや遅れは各社で確認できます。</p>
+        <div class="campus-actions">
+          <a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/about/access/" target="_blank" rel="noopener">大学公式：アクセス案内 ↗</a>
+          <a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/station/tegara.html" target="_blank" rel="noopener">山陽電車：手柄駅の時刻表 ↗</a>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="bus-info-body" id="bus-kankyou" hidden><p>環境人間キャンパスへの最寄り駅・徒歩ルートは大学公式のアクセス案内で確認できます。</p>
-    <div class="campus-actions"><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/about/access/" target="_blank" rel="noopener">大学公式のアクセス案内 ↗</a><a class="btn btn-secondary" href="https://www.sanyo-railway.co.jp/railway/search/timetable/form.html" target="_blank" rel="noopener">山陽電車の公式時刻表 ↗</a></div>
-  </div>
-</section></div><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">search</span>授業を検索する</h2><div class="box-body"><form class="home-search-form" action="/community.html" method="get">
+<section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">search</span>授業を検索する</h2><div class="box-body"><form class="home-search-form" action="/community.html" method="get">
 <input type="hidden" name="kind" value="review"><div class="home-search-field"><label for="home-q">授業名・キーワード</label><input id="home-q" type="text" name="q" maxlength="100" placeholder="例：材料力学"></div><button class="btn btn-primary" type="submit">検索</button><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/campuslife/syllabus/">大学公式シラバス ↗</a></form></div></section><div class="activity-bar" aria-label="学生投稿のショートカット">
 <a href="/review-new.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span><span class="activity-body"><span class="activity-label">口コミを書いてみよう →</span></span></a><a href="/jobs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">work</span></span><span class="activity-body"><span class="activity-label">バイトを見る →</span></span></a><a href="/community.html?kind=transit" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span></span><span class="activity-body"><span class="activity-label">通学メモを見る →</span></span></a><a href="/bbs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span><span class="activity-body"><span class="activity-label">掲示板をのぞいてみる →</span></span></a></div><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">rate_review</span>最新の口コミ</h2><div class="box-body"><div id="latest-reviews-wrap" class="campus-latest" role="status">読み込み中…</div><a class="btn btn-secondary" href="/courses.html">口コミ一覧へ</a></div></section></div></main><footer id="site-footer">
   <div id="wrap">
@@ -116,6 +176,22 @@
     selectCampus(b.dataset.campus);
     try { localStorage.setItem('selectedCampus', b.dataset.campus); } catch {}
   }));
+  const jrDate = document.getElementById('jr-date');
+  const jrTimetables = [...document.querySelectorAll('[data-jr-date]')]
+    .map(anchor => [anchor, anchor.href]);
+  function updateJrTimetables() {
+    for (const [anchor, source] of jrTimetables) {
+      const target = new URL(source);
+      if (jrDate.validity.valid && /^\d{4}-\d{2}-\d{2}$/.test(jrDate.value)) {
+        target.searchParams.set('date', jrDate.value);
+      }
+      anchor.href = target.href;
+    }
+  }
+  jrDate.addEventListener('input', updateJrTimetables);
+  jrDate.addEventListener('change', updateJrTimetables);
+  updateJrTimetables();
+  document.getElementById('jr-date-control').hidden = false;
   const latest = document.getElementById('latest-reviews-wrap');
   fetch('/api/community/posts?kind=review',{cache:'no-store'}).then(r=>{
     if (!r.ok) throw new Error();
