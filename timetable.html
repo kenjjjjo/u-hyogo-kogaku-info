@@ -38,7 +38,7 @@
   <div id="wrap">
     <ul>
       <li><a href="index.html">トップ</a></li>
-      <li><a href="courses.html">授業一覧</a></li>
+      <li><a href="/community.html?kind=exam">過去問</a></li><li><a href="/community.html?kind=review">授業口コミ</a></li>
       <li><a href="timetable.html" class="active">時間割</a></li>
       <li><a href="review-new.html">口コミを書く</a></li>
       <li><a href="clubs.html">サークル</a></li>
@@ -155,8 +155,13 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+
 <script>
+const DB = {
+  get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
+  set(key, value) { localStorage.setItem(key,JSON.stringify(value)); }
+};
+const safe = (value) => String(value ?? "").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 const PERIODS = [
   { label:'1限', time:'8:50-10:20' },
   { label:'2限', time:'10:30-12:00' },
@@ -188,10 +193,10 @@ function buildTable() {
           <td id="cell-${key}" onclick="cellClick(${di},${pi})" class="${courses.length?'has-course':''}">
             <div class="course-chip-wrap">
               ${courses.map((c,ci) => `
-                <div class="course-chip" style="background:${c.color||'#1a56db'};" onclick="event.stopPropagation()">
+                <div class="course-chip" style="background:${COLORS.includes(c.color)?c.color:'#1a56db'};" onclick="event.stopPropagation()">
                   <span class="chip-remove" onclick="removeCourse('${key}',${ci})">×</span>
-                  <div>${c.name}</div>
-                  ${c.room ? `<div style="font-size:10px;opacity:.8;">${c.room}</div>` : ''}
+                  <div>${safe(c.name)}</div>
+                  ${c.room ? `<div style="font-size:10px;opacity:.8;">${safe(c.room)}</div>` : ''}
                 </div>
               `).join('')}
               ${courses.length === 0 ? `<div style="font-size:11px;color:#ccc;text-align:center;line-height:70px;">＋</div>` : ''}
