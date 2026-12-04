@@ -11,6 +11,14 @@ const p = new URLSearchParams(location.search);
 const kind = Object.hasOwn(data,p.get("kind")) ? p.get("kind") : "exam";
 const [heading,description,short,titleLabel,detailLabel,bodyLabel] = data[kind];
 const form = by("new-form"), search = by("search-form");
+const eventDate = kind === "campus" && /^20\d{2}-\d{2}-\d{2}$/.test(p.get("date") || "") ? p.get("date") : "";
+const eventField = form.elements.namedItem("event_date");
+eventField.disabled = kind !== "campus";
+by("event-field").hidden = eventField.disabled;
+if (eventDate) {
+  by("event-filter").hidden = false;
+  by("event-filter-label").textContent = eventDate+" の活動・イベントを表示中。";
+}
 const year = new Date().getFullYear();
 let page = 0, adminPage = 0, version = 0, adminVersion = 0;
 by("hero-title").textContent=heading; document.title=heading+" | u-hyogo-kogaku.info";
@@ -48,7 +56,7 @@ const date = new Intl.DateTimeFormat("ja-JP",{dateStyle:"medium",timeZone:"Asia/
 const adminHeaders=()=>({authorization:"Bearer "+by("admin-key").value.trim()});
 function makePost(post, admin=false){
   const box=el("article",null,"post box community-panel");
-  box.append(el("p",[post.reported?"通報あり":null,data[post.kind][2],post.year?post.year+"年度":null,post.exam_type,date.format(new Date(post.created))].filter(Boolean).join(" · "),"meta"),el("h3",post.title));
+  box.append(el("p",[post.reported?"通報あり":null,data[post.kind][2],post.year?post.year+"年度":null,post.exam_type,post.event_date?"活動日："+post.event_date:null,date.format(new Date(post.created))].filter(Boolean).join(" · "),"meta"),el("h3",post.title));
   if(post.detail) box.append(el("p",post.detail,"meta"));
   box.append(el("p",post.body,"post-body"));
   const actions=el("div",null,"actions");
@@ -84,10 +92,11 @@ function makePost(post, admin=false){
 async function load(reset=false){
   if(reset){page=0;by("posts").replaceChildren()}
   const request=++version,payload=new URLSearchParams({kind,page:String(page),q:search.elements.q.value,year:kind==="exam"?search.elements.year.value:""});
+  if(eventDate) payload.set("date",eventDate);
   by("list-status").textContent="読み込み中…";by("next").hidden=true;
   try{const r=await api("posts?"+payload);if(request!==version)return;
     for(const row of r.posts) by("posts").append(makePost(row));
-    by("list-status").textContent=by("posts").children.length?"":(payload.get("q")||payload.get("year")?"該当する投稿はありません。":"公開された投稿はまだありません。最初の投稿をお待ちしています。");
+    by("list-status").textContent=by("posts").children.length?"":(payload.get("q")||payload.get("year")||eventDate?"該当する投稿はありません。":"公開された投稿はまだありません。最初の投稿をお待ちしています。");
     by("next").hidden=!r.next;
   }catch(e){if(request===version)by("list-status").textContent=e.message}
 }
