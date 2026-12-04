@@ -75,10 +75,16 @@ export default {
     }
   }
 };
-const fields = "id,kind,title,detail,body,year,exam_type,url,file_type,created";
+const fields = "id,kind,title,detail,body,year,exam_type,url,file_type,created,event_date";
+function validEventDate(value) {
+  if (!/^20\d{2}-\d{2}-\d{2}$/.test(value)) return false;
+  const date = new Date(value + "T00:00:00Z");
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0,10) === value;
+}
 export class Community extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
+    this.storage = ctx.storage;
     this.sql = ctx.storage.sql;
     this.sql.exec(`CREATE TABLE IF NOT EXISTS posts (
       id TEXT PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL, detail TEXT NOT NULL, body TEXT NOT NULL,
@@ -86,7 +92,9 @@ export class Community extends DurableObject {
       created INTEGER NOT NULL, status TEXT NOT NULL, file BLOB);
       CREATE INDEX IF NOT EXISTS published ON posts(status, kind, created DESC);
       CREATE TABLE IF NOT EXISTS limits (client TEXT NOT NULL, created INTEGER NOT NULL);
-      CREATE TABLE IF NOT EXISTS reports (post_id TEXT PRIMARY KEY, created INTEGER NOT NULL);`);
+      CREATE TABLE IF NOT EXISTS reports (post_id TEXT PRIMARY KEY, created INTEGER NOT NULL);
+      CREATE TABLE IF NOT EXISTS event_dates (post_id TEXT PRIMARY KEY, event_date TEXT NOT NULL);
+      CREATE INDEX IF NOT EXISTS events_by_date ON event_dates(event_date);`);
   }
   async fetch(req) {
     const u = new URL(req.url);
@@ -98,10 +106,12 @@ export class Community extends DurableObject {
       if (!TYPES.includes(kind)) return fail("投稿の種類を確認してください。");
       const q = (u.searchParams.get("q") || "").trim().toLowerCase().slice(0, 100);
       const year = (u.searchParams.get("year") || "").slice(0,4);
+      const eventDate = u.searchParams.get("date") || "";
+      if (eventDate && (kind !== "campus" || !validEventDate(eventDate))) return fail("活動日を確認してください。");
       const page = Math.min(100, Math.max(0, Number.parseInt(u.searchParams.get("page"),10) || 0));
-      const rows = s.exec(`SELECT ${fields} FROM posts WHERE status='published' AND kind=?
+      const rows = s.exec(`SELECT ${fields} FROM posts LEFT JOIN event_dates ON event_dates.post_id=posts.id WHERE status='published' AND kind=?
         AND (?='' OR instr(lower(title || ' ' || detail || ' ' || body),?)>0)
-        AND (?='' OR year=?) ORDER BY created DESC,id LIMIT 21 OFFSET ?`,kind,q,q,year,year,page*20).toArray();
+        AND (?='' OR year=?) AND (?='' OR event_date=?) ORDER BY created DESC,id LIMIT 21 OFFSET ?`,kind,q,q,year,year,eventDate,eventDate,page*20).toArray();
       return json({ posts:rows.slice(0,20), next:rows.length>20 });
     }
     if (req.method === "GET" && new RegExp("^(?:admin/)?file/"+uuid+"$").test(route)) {
@@ -114,14 +124,17 @@ export class Community extends DurableObject {
     if (route === "admin/posts" && req.method === "GET") {
       const state = u.searchParams.get("state");
       const page = Math.min(100, Math.max(0, Number.parseInt(u.searchParams.get("page"),10) || 0));
-      const rows = s.exec(`SELECT ${fields}, status, EXISTS (SELECT 1 FROM reports WHERE post_id=posts.id) AS reported FROM posts
+      const rows = s.exec(`SELECT ${fields}, status, EXISTS (SELECT 1 FROM reports WHERE post_id=posts.id) AS reported FROM posts LEFT JOIN event_dates ON event_dates.post_id=posts.id
         WHERE status=? ORDER BY reported DESC,created DESC,id LIMIT 31 OFFSET ?`,state==="published"?"published":"pending",page*30).toArray();
       return json({posts:rows.slice(0,30),next:rows.length>30});
     }
     if (req.method === "POST" && new RegExp("^admin/(publish|delete)/"+uuid+"$").test(route)) {
       const [,action,id] = route.split("/");
       if (action==="publish") s.exec("UPDATE posts SET status='published' WHERE id=?",id);
-      else s.exec("DELETE FROM posts WHERE id=?", id);
+      else this.storage.transactionSync(() => {
+        s.exec("DELETE FROM posts WHERE id=?", id);
+        s.exec("DELETE FROM event_dates WHERE post_id=?",id);
+      });
       s.exec("DELETE FROM reports WHERE post_id=?",id);
       return json({ok:true});
     }
@@ -148,6 +161,8 @@ export class Community extends DurableObject {
       return fail("必須項目・共有ルール・HTTPSリンクを確認してください。");
     if (kind==="exam" && (!/^(19|20)\d{2}$/.test(year) || Number(year)>new Date().getUTCFullYear() ||
         !["中間","期末","小テスト","その他"].includes(examType))) return fail("年度と試験区分を確認してください。");
+    const eventDate = clean(f,"event_date",32);
+    if (eventDate && (kind !== "campus" || !validEventDate(eventDate))) return fail("活動日を確認してください。");
     if (kind==="job" && !url) return fail("募集元の公式URLを入力してください。");
     const attachment = f.get("file");
     let blob = null, type = "";
@@ -160,8 +175,11 @@ export class Community extends DurableObject {
     if (s.exec("SELECT count(*) n FROM posts WHERE status='pending'").one().n >= 100 ||
         s.exec("SELECT count(*) n FROM posts").one().n >= 1000) return fail("投稿受付が一時停止中です。",503);
     const id = crypto.randomUUID();
-    s.exec("INSERT INTO posts VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",id,kind,title,detail,body,kind==="exam"?year:"",
-      kind==="exam"?examType:"",url,type,now,"pending",blob);
+    this.storage.transactionSync(() => {
+      s.exec("INSERT INTO posts VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",id,kind,title,detail,body,kind==="exam"?year:"",
+        kind==="exam"?examType:"",url,type,now,"pending",blob);
+      if (eventDate) s.exec("INSERT INTO event_dates (post_id,event_date) VALUES (?,?)",id,eventDate);
+    });
     return json({id},201);
   }
 }

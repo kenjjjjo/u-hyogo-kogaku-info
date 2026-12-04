@@ -73,6 +73,7 @@
 <label>年度<input name="year" type="number" min="1900" max="2099" step="1" placeholder="例：2025"></label>
 <label>試験区分<select name="exam_type"><option value="">選択してください</option><option>中間</option><option>期末</option><option>小テスト</option><option>その他</option></select></label>
 </div>
+<label id="event-field" hidden>活動日（任意・日本時間）<input type="date" name="event_date" min="2000-01-01" max="2099-12-31" disabled><small>サークルやイベントは活動日を入れると、その日のトップに載ります。日時・場所・参加条件は本文に記入してください。</small></label>
 <label><span id="body-label">学習メモ・出題傾向</span><textarea name="body" required maxlength="3000" rows="5"></textarea></label>
 <label><span id="url-label">関連する公式リンク（任意・HTTPS）</span><input name="url" type="url" maxlength="500" placeholder="https://"></label>
 <label id="attachment-field">公開許可のある資料（任意・PDF / JPEG / PNG・1 MB以下）<input type="file" name="file" accept="application/pdf,image/jpeg,image/png"></label>
@@ -84,6 +85,7 @@
 <form class="box community-panel toolbar" id="search-form"><label>キーワード<input name="q" type="search" maxlength="100" placeholder="科目名など"></label>
 <label id="filter-year">年度（任意）<input name="year" type="number" min="1900" max="2099" step="1" placeholder="2025"></label>
 <button class="btn btn-secondary" type="submit">検索</button></form>
+<p id="event-filter" class="note" hidden><span id="event-filter-label"></span> <a href="/community?kind=campus&amp;section=clubs">すべての掲示を見る</a></p>
 <p id="list-status" role="status"></p><div id="posts"></div><button type="button" id="next" class="btn btn-secondary" hidden>次の20件</button></section>
 <section id="manage" hidden class="box community-panel"><h2>投稿の管理</h2><form id="admin-form" class="toolbar"><label>管理キー<input type="password" id="admin-key" autocomplete="off" required></label>
 <label>表示<select id="admin-state"><option value="pending">確認待ち</option><option value="published">公開済み・通報</option></select></label>

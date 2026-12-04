@@ -6,6 +6,18 @@
 <title>u-hyogo-kogaku.info — 兵庫県立大学 姫路キャンパス 非公式情報サイト</title>
 <meta name="description" content="兵庫県立大学 姫路工学・環境人間キャンパスの学生による非公式情報サイト。過去問、授業口コミ、時間割メーカー、神姫バス・電車の公式時刻表、サークル・バイト情報。">
 <link rel="stylesheet" href="/community.css">
+<style>
+.today-title{display:flex;align-items:baseline;gap:.65rem;flex-wrap:wrap;margin:16px 0 9px}
+.today-title h2{font-size:19px}.today-title time,.home-hint{font-size:12px;color:var(--muted)}
+.today-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.today-card .box-body{display:grid;gap:9px}.today-feed{min-height:2em;overflow-wrap:anywhere}
+.today-feed ul{list-style:none}.today-feed li+li{margin-top:5px}.today-feed a{font-weight:700}
+.today-feed small{display:block;color:var(--muted);line-height:1.45}
+.home-transit>summary{cursor:pointer}.home-transit>summary .home-hint{margin-left:auto}
+.home-transit:not([open])>summary{border-bottom:0}.home-transit>summary::after{content:"＋"}
+.home-transit[open]>summary::after{content:"−"}.home-transit .bus-info-card{margin-bottom:0}
+@media(max-width:640px){.today-grid{grid-template-columns:1fr}}
+</style>
 <meta name="theme-color" content="#1a56db">
 <meta property="og:type" content="website">
 <meta property="og:title" content="u-hyogo-kogaku.info">
@@ -59,14 +71,30 @@
 <main id="main-content"><div id="wrap">
   <section class="hero-banner fade-in">
     <h1 class="hero-title" id="hero-title">🎓 兵庫県立大学 工学キャンパス 非公式情報サイト</h1>
-    <p class="hero-sub">過去問・口コミ・時間割・バス情報・電車情報まで。全部ここで。</p>
+    <p class="hero-sub">過去問、今日の授業とサークル、先輩の口コミ。</p>
     <div class="hero-stats">
       <a class="btn btn-invert" href="/community.html?kind=exam">過去問を探す</a>
       <a class="btn btn-invert" href="/community.html?kind=exam&amp;post=1">＋ 過去問を投稿</a>
       <a class="btn btn-glass" href="#transit">交通情報</a>
     </div>
   </section>
-  <div id="transit">
+<section class="today-section" aria-labelledby="today-heading">
+<div class="today-title"><h2 id="today-heading">今日のキャンパス</h2><time id="today-date"></time></div>
+<div class="today-grid">
+<section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">school</span>今日の授業</h3>
+ <div class="box-body"><p class="home-hint">この端末の時間割から表示。休講・教室変更は UNIPA で確認。</p><div class="today-feed" id="today-classes" role="status">時間割を読み込んでいます…</div><div class="campus-actions"><a class="btn btn-secondary" href="/timetable.html">自分の時間割</a><a class="btn btn-secondary" href="https://unipa.u-hyogo.ac.jp/">UNIPA ↗</a></div></div></section>
+<section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">groups</span>今日のサークル・イベント</h3>
+ <div class="box-body"><p class="home-hint">開催日が今日の、公開済みの学生投稿。参加前に主催者の案内を確認。</p><div class="today-feed" id="today-clubs" role="status">読み込み中…</div><div class="campus-actions"><a class="btn btn-secondary" href="/clubs.html">サークル掲示板</a><a class="btn btn-secondary" href="/community?kind=campus&amp;section=clubs&amp;post=1">活動予定を投稿</a></div></div></section>
+<section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">rate_review</span>新着の授業口コミ</h3>
+ <div class="box-body"><p class="home-hint">学生が投稿した授業・課題・試験の感想。</p><div class="today-feed" id="today-reviews" role="status">読み込み中…</div><div class="campus-actions"><a class="btn btn-secondary" href="/courses.html">口コミ一覧</a><a class="btn btn-secondary" href="/review-new.html">口コミを書く</a></div></div></section>
+<section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">work</span>新着のバイト情報</h3>
+ <div class="box-body"><p class="home-hint">募集の有無・条件はリンク先で確認。</p><div class="today-feed" id="today-jobs" role="status">読み込み中…</div><div class="campus-actions"><a class="btn btn-secondary" href="/jobs.html">バイト投稿一覧</a><a class="btn btn-secondary" href="https://baitonet.jp/u-hyogo/">大学案内のバイトネット ↗</a></div></div></section>
+</div></section>
+<section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">search</span>授業を検索する</h2><div class="box-body"><form class="home-search-form" action="/community.html" method="get">
+<input type="hidden" name="kind" value="review"><div class="home-search-field"><label for="home-q">授業名・キーワード</label><input id="home-q" type="text" name="q" maxlength="100" placeholder="例：材料力学"></div><button class="btn btn-primary" type="submit">検索</button><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/campuslife/syllabus/">大学公式シラバス ↗</a></form></div></section>  <details id="transit" class="box home-transit">
+    <summary class="box-title"><span aria-hidden="true" class="material-symbols-outlined">directions_bus</span>交通情報 <span class="home-hint">時刻表・遅延・運休</span></summary>
+    <div class="box-body">
+
     <section class="box" aria-labelledby="traffic-status">
       <h2 class="box-title" id="traffic-status"><span class="material-symbols-outlined" aria-hidden="true">warning</span>遅延・運休・現在位置（公式）</h2>
       <div class="box-body">
@@ -140,10 +168,9 @@
         </div>
       </div>
     </section>
-  </div>
-<section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">search</span>授業を検索する</h2><div class="box-body"><form class="home-search-form" action="/community.html" method="get">
-<input type="hidden" name="kind" value="review"><div class="home-search-field"><label for="home-q">授業名・キーワード</label><input id="home-q" type="text" name="q" maxlength="100" placeholder="例：材料力学"></div><button class="btn btn-primary" type="submit">検索</button><a class="btn btn-secondary" href="https://www.u-hyogo.ac.jp/campuslife/syllabus/">大学公式シラバス ↗</a></form></div></section><div class="activity-bar" aria-label="学生投稿のショートカット">
-<a href="/review-new.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">edit</span></span><span class="activity-body"><span class="activity-label">口コミを書いてみよう →</span></span></a><a href="/jobs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">work</span></span><span class="activity-body"><span class="activity-label">バイトを見る →</span></span></a><a href="/community.html?kind=transit" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">directions_bus</span></span><span class="activity-body"><span class="activity-label">通学メモを見る →</span></span></a><a href="/bbs.html" class="activity-item activity-link activity-cta"><span class="activity-icon"><span class="material-symbols-outlined" aria-hidden="true">forum</span></span><span class="activity-body"><span class="activity-label">掲示板をのぞいてみる →</span></span></a></div><section class="box" ><h2 class="box-title"><span class="material-symbols-outlined" aria-hidden="true">rate_review</span>最新の口コミ</h2><div class="box-body"><div id="latest-reviews-wrap" class="campus-latest" role="status">読み込み中…</div><a class="btn btn-secondary" href="/courses.html">口コミ一覧へ</a></div></section></div></main><footer id="site-footer">
+    </div>
+  </details>
+</div></main><footer id="site-footer">
   <div id="wrap">
     <strong style="color:#e5e7eb;">u-hyogo-kogaku.info</strong><br>
     兵庫県立大学 姫路工学・環境人間キャンパス 学生による非公式情報サイト<br>
@@ -192,21 +219,78 @@
   jrDate.addEventListener('change', updateJrTimetables);
   updateJrTimetables();
   document.getElementById('jr-date-control').hidden = false;
-  const latest = document.getElementById('latest-reviews-wrap');
-  fetch('/api/community/posts?kind=review',{cache:'no-store'}).then(r=>{
-    if (!r.ok) throw new Error();
-    return r.json();
-  }).then(({posts})=>{
-    if (!posts.length) { latest.textContent = '公開された口コミはまだありません。'; return; }
-    const ul=document.createElement('ul');
-    for (const post of posts.slice(0,5)) {
-      const item=document.createElement('li');
-      const a=document.createElement('a');
-      a.href='/community.html?kind=review&q='+encodeURIComponent(post.title);a.textContent=post.title;item.append(a);
-      const detail=document.createElement('span');detail.textContent=' '+post.body.slice(0,100)+(post.body.length>100?'…':'');item.append(detail);ul.append(item);
+  const traffic = document.getElementById('transit');
+  function openTraffic() { if (location.hash === '#transit') traffic.open = true; }
+  window.addEventListener('hashchange', openTraffic);
+  document.querySelector('a[href="#transit"]').addEventListener('click', () => { traffic.open = true; });
+  openTraffic();
+
+  const tokyo = 'Asia/Tokyo';
+  function writeList(node, rows, empty, draw) {
+    if (!rows.length) { node.textContent = empty; return; }
+    const ul = document.createElement('ul');
+    for (const row of rows) {
+      const item = document.createElement('li');
+      draw(item,row);
+      ul.append(item);
     }
-    latest.replaceChildren(ul);
-  }).catch(()=>{ latest.textContent = '口コミを読み込めませんでした。'; });
+    node.replaceChildren(ul);
+  }
+  function showClasses(weekday) {
+    let timetable = {};
+    try { timetable = JSON.parse(localStorage.getItem('timetable')) || {}; } catch {}
+    const day = ['Mon','Tue','Wed','Thu','Fri'].indexOf(weekday);
+    const rows = [];
+    if (day >= 0) for (let period = 0; period < 5; period++) {
+      const slot = timetable[day+'-'+period];
+      if (!Array.isArray(slot)) continue;
+      for (const course of slot) if (typeof course?.name === 'string' && course.name.trim()) {
+        rows.push({period:period+1,name:course.name,room:typeof course.room==='string'?course.room:''});
+      }
+    }
+    writeList(document.getElementById('today-classes'),rows,
+      'この端末の時間割には今日の授業が登録されていません。',
+      (li, c) => { li.textContent = c.period+'限　'+c.name+(c.room?'（'+c.room+'）':''); });
+  }
+  let feedDay = '';
+  async function loadFeed(id, kind, day, empty) {
+    const node = document.getElementById(id);
+    const query = new URLSearchParams({kind});
+    if (kind === 'campus') query.set('date',day);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      const res = await fetch('/api/community/posts?'+query,{cache:'no-store',signal:controller.signal});
+      if (!res.ok) throw Error();
+      const {posts} = await res.json();
+      if (day !== feedDay) return;
+      writeList(node, posts.filter(p => kind !== 'campus' || p.event_date === day).slice(0,3), empty, (li, p) => {
+        const filter = new URLSearchParams({kind,q:p.title});
+        if (kind === 'campus') {filter.set('section','clubs');filter.set('date',day);}
+        const a=document.createElement('a');a.href='/community?'+filter;a.textContent=p.title;li.append(a);
+        const detail=document.createElement('small');const body=p.body || '';detail.textContent=body.slice(0,72)+(body.length>72?'…':'');li.append(detail);
+      });
+    } catch {
+      if (day === feedDay) node.textContent = '読み込めませんでした。一覧から確認してください。';
+    } finally { clearTimeout(timer); }
+  }
+  function refreshToday() {
+    const now=new Date();
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tokyo,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(({type,value})=>[type,value]));
+    const ymd=parts.year+'-'+parts.month+'-'+parts.day;
+    const time=document.getElementById('today-date');
+    time.dateTime=ymd;time.textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:tokyo,month:'long',day:'numeric',weekday:'short'}).format(now);
+    showClasses(new Intl.DateTimeFormat('en-US',{timeZone:tokyo,weekday:'short'}).format(now));
+    if (ymd === feedDay) return;
+    feedDay = ymd;
+    document.getElementById('today-clubs').textContent = '読み込み中…';
+    loadFeed('today-clubs','campus',ymd,'今日の活動予定はまだ投稿されていません。');
+    loadFeed('today-reviews','review',ymd,'公開された口コミはまだありません。');
+    loadFeed('today-jobs','job',ymd,'新着のバイト投稿はまだありません。');
+  }
+  refreshToday();
+  window.addEventListener('pageshow',refreshToday);
+  window.setInterval(refreshToday,60000);
 })();
 </script>
 </body></html>
