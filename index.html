@@ -82,7 +82,7 @@
 <div class="today-title"><h2 id="today-heading">今日のキャンパス</h2><time id="today-date"></time></div>
 <div class="today-grid">
 <section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">school</span>今日の授業</h3>
- <div class="box-body"><p class="home-hint">この端末の時間割から表示。休講・教室変更は UNIPA で確認。</p><div class="today-feed" id="today-classes" role="status">時間割を読み込んでいます…</div><div class="campus-actions"><a class="btn btn-secondary" href="/timetable.html">自分の時間割</a><a class="btn btn-secondary" href="https://unipa.u-hyogo.ac.jp/">UNIPA ↗</a></div></div></section>
+ <div class="box-body"><p class="home-hint">この端末の時間割から表示。休講・教室変更は UNIPA で確認。</p><p class="home-hint" id="today-class-note" hidden></p><div class="today-feed" id="today-classes" role="status">時間割を読み込んでいます…</div><div class="campus-actions"><a class="btn btn-secondary" href="/timetable.html">自分の時間割</a><a class="btn btn-secondary" id="engineering-calendar" href="https://www.eng.u-hyogo.ac.jp/rules/pdf/er01.pdf#page=7">工学部の学年暦 ↗</a><a class="btn btn-secondary" href="https://unipa.u-hyogo.ac.jp/">UNIPA ↗</a></div></div></section>
 <section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">groups</span>今日のサークル・イベント</h3>
  <div class="box-body"><p class="home-hint">開催日が今日の、公開済みの学生投稿。参加前に主催者の案内を確認。</p><div class="today-feed" id="today-clubs" role="status">読み込み中…</div><div class="campus-actions"><a class="btn btn-secondary" href="/clubs.html">サークル掲示板</a><a class="btn btn-secondary" href="/community?kind=campus&amp;section=clubs&amp;post=1">活動予定を投稿</a></div></div></section>
 <section class="box today-card"><h3 class="box-title"><span aria-hidden="true" class="material-symbols-outlined">rate_review</span>新着の授業口コミ</h3>
@@ -202,6 +202,7 @@
   buttons.forEach(b => b.addEventListener('click', () => {
     selectCampus(b.dataset.campus);
     try { localStorage.setItem('selectedCampus', b.dataset.campus); } catch {}
+    window.dispatchEvent(new Event('campuschange'));
   }));
   const jrDate = document.getElementById('jr-date');
   const jrTimetables = [...document.querySelectorAll('[data-jr-date]')]
@@ -236,7 +237,28 @@
     }
     node.replaceChildren(ul);
   }
-  function showClasses(weekday) {
+  function classPlan(ymd, weekday, engineering) {
+    if (!engineering) return {weekday, note:''};
+    if (ymd >= '2026-12-25' && ymd <= '2027-01-04')
+      return {weekday:null, note:'冬季休業中です。授業は1月5日から再開予定です。'};
+    if (ymd === '2027-01-21')
+      return {weekday:'Mon', note:'今日は月曜日の振替授業日です。'};
+    if (ymd === '2027-01-27')
+      return {weekday:'Fri', note:'今日は金曜日の振替授業日です。'};
+    if (ymd === '2027-01-28')
+      return {weekday:null, note:'今日は土曜日の振替授業日です。この時間割は土曜に対応していないため、UNIPAで確認してください。'};
+    return {weekday, note:''};
+  }
+  function showClasses(ymd, civilWeekday) {
+    const engineering = !document.body.classList.contains('campus-kankyou');
+    const {weekday,note} = classPlan(ymd,civilWeekday,engineering);
+    const noteElement = document.getElementById('today-class-note');
+    const feed = document.getElementById('today-classes');
+    document.getElementById('engineering-calendar').hidden = !engineering;
+    noteElement.textContent = note;
+    noteElement.hidden = !note;
+    feed.hidden = weekday === null;
+    if (weekday === null) { feed.textContent = ''; return; }
     let timetable = {};
     try { timetable = JSON.parse(localStorage.getItem('timetable')) || {}; } catch {}
     const day = ['Mon','Tue','Wed','Thu','Fri'].indexOf(weekday);
@@ -280,7 +302,7 @@
     const ymd=parts.year+'-'+parts.month+'-'+parts.day;
     const time=document.getElementById('today-date');
     time.dateTime=ymd;time.textContent=new Intl.DateTimeFormat('ja-JP',{timeZone:tokyo,month:'long',day:'numeric',weekday:'short'}).format(now);
-    showClasses(new Intl.DateTimeFormat('en-US',{timeZone:tokyo,weekday:'short'}).format(now));
+    showClasses(ymd,new Intl.DateTimeFormat('en-US',{timeZone:tokyo,weekday:'short'}).format(now));
     if (ymd === feedDay) return;
     feedDay = ymd;
     document.getElementById('today-clubs').textContent = '読み込み中…';
@@ -290,6 +312,7 @@
   }
   refreshToday();
   window.addEventListener('pageshow',refreshToday);
+  window.addEventListener('campuschange',refreshToday);
   window.setInterval(refreshToday,60000);
 })();
 </script>
